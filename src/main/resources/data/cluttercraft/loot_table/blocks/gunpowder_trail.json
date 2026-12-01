@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "cluttercraft:blocks/gunpowder_trail",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:gunpowder"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "cluttercraft:gunpowder_trail",
+          "properties": {
+            "lit": "false"
+          }
+        }
+      ]
+    }
+  ]
+}

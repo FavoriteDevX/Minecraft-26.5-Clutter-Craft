@@ -1,0 +1,9 @@
+{
+  "parent": "minecraft:block/orientable_with_bottom",
+  "textures": {
+    "top": "cluttercraft:block/sifter_top",
+    "front": "cluttercraft:block/sifter_front",
+    "side": "cluttercraft:block/sifter_side",
+    "bottom": "cluttercraft:block/sifter_bottom"
+  }
+}

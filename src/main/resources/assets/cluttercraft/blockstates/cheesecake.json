@@ -1,0 +1,46 @@
+{
+  "variants": {
+    "bites=0,tall=false": {
+      "model": "cluttercraft:block/cheesecake_0"
+    },
+    "bites=0,tall=true": {
+      "model": "cluttercraft:block/cheesecake_tall_0"
+    },
+    "bites=1,tall=false": {
+      "model": "cluttercraft:block/cheesecake_1"
+    },
+    "bites=1,tall=true": {
+      "model": "cluttercraft:block/cheesecake_tall_1"
+    },
+    "bites=2,tall=false": {
+      "model": "cluttercraft:block/cheesecake_2"
+    },
+    "bites=2,tall=true": {
+      "model": "cluttercraft:block/cheesecake_tall_2"
+    },
+    "bites=3,tall=false": {
+      "model": "cluttercraft:block/cheesecake_3"
+    },
+    "bites=3,tall=true": {
+      "model": "cluttercraft:block/cheesecake_tall_3"
+    },
+    "bites=4,tall=false": {
+      "model": "cluttercraft:block/cheesecake_4"
+    },
+    "bites=4,tall=true": {
+      "model": "cluttercraft:block/cheesecake_tall_4"
+    },
+    "bites=5,tall=false": {
+      "model": "cluttercraft:block/cheesecake_5"
+    },
+    "bites=5,tall=true": {
+      "model": "cluttercraft:block/cheesecake_tall_5"
+    },
+    "bites=6,tall=false": {
+      "model": "cluttercraft:block/cheesecake_6"
+    },
+    "bites=6,tall=true": {
+      "model": "cluttercraft:block/cheesecake_tall_6"
+    }
+  }
+}

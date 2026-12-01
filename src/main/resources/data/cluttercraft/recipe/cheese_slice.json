@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "cluttercraft:cheese_block"
+  ],
+  "result": {
+    "id": "cluttercraft:cheese_slice",
+    "count": 4
+  }
+}

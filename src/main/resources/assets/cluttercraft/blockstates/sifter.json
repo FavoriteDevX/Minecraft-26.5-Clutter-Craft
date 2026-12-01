@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cluttercraft:block/sifter"
+    },
+    "facing=east": {
+      "model": "cluttercraft:block/sifter",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cluttercraft:block/sifter",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cluttercraft:block/sifter",
+      "y": 270
+    }
+  }
+}

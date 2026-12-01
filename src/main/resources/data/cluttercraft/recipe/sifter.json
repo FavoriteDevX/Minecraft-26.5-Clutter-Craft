@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "I#I",
+    "IFI",
+    "ICI"
+  ],
+  "key": {
+    "I": "minecraft:iron_ingot",
+    "#": "minecraft:iron_bars",
+    "F": "minecraft:string",
+    "C": "minecraft:copper_ingot"
+  },
+  "result": {
+    "id": "cluttercraft:sifter"
+  }
+}
