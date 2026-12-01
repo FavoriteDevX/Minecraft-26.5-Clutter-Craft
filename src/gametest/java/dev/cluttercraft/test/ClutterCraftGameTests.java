@@ -38,6 +38,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntitySpawnReason;
@@ -124,6 +125,21 @@ public class ClutterCraftGameTests {
 		helper.getLevel().getBlockState(pos).useWithoutItem(helper.getLevel(), player, hit(pos));
 		helper.assertTrue(player.getFoodData().getFoodLevel() == 12, "Mushroom stew gives 6 food (got " + player.getFoodData().getFoodLevel() + ")");
 		helper.assertTrue(!helper.getLevel().getBlockState(pos).getValue(PlacedStewBlock.FILLED), "The empty bowl stays on the table");
+		done(helper, player);
+	}
+
+	@GameTest
+	public void sneakUseSetsAStewDown(GameTestHelper helper) {
+		helper.setBlock(new BlockPos(1, 1, 1), Blocks.SPRUCE_PLANKS);
+		BlockPos table = helper.absolutePos(new BlockPos(1, 1, 1));
+		ServerPlayer player = player(helper, new BlockPos(1, 1, 3));
+		player.setShiftKeyDown(true);
+		player.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.MUSHROOM_STEW));
+		InteractionResult result = player.gameMode.useItemOn(player, helper.getLevel(), player.getMainHandItem(), InteractionHand.MAIN_HAND,
+			new BlockHitResult(Vec3.atCenterOf(table).add(0, 0.5, 0), Direction.UP, table, false));
+		helper.assertTrue(helper.getBlockState(new BlockPos(1, 2, 1)).is(CCBlocks.PLACED_MUSHROOM_STEW),
+			"Sneak + use on the table sets the stew down (result " + result + ", sneaking " + player.isSecondaryUseActive() + ")");
+		helper.assertTrue(player.getMainHandItem().isEmpty(), "The stew leaves the hand");
 		done(helper, player);
 	}
 
@@ -325,7 +341,7 @@ public class ClutterCraftGameTests {
 		cube.setNoAi(true);
 		cube.setItemSlot(EquipmentSlot.BODY, new ItemStack(Items.BEACON));
 		helper.succeedWhen(() -> {
-			BlockPos light = ((dev.cluttercraft.gameplay.DiscoCube.Holder) cube).cluttercraft$light();
+			BlockPos light = cube.getAttached(dev.cluttercraft.registry.CCAttachments.DISCO_LIGHT);
 			helper.assertTrue(light != null && helper.getLevel().getBlockState(light).is(Blocks.LIGHT), "The disco cube lights the room");
 			cube.discard();
 		});
@@ -371,7 +387,7 @@ public class ClutterCraftGameTests {
 		helper.setBlock(new BlockPos(1, 0, 1), Blocks.STONE);
 		helper.setBlock(new BlockPos(1, 1, 1), Blocks.REPEATER);
 		String text = EasyRedstone.describe(helper.getLevel(), helper.absolutePos(new BlockPos(1, 1, 1))).getString();
-		helper.assertTrue(text.contains("Signal 0/15") && text.contains("Delay"), "Repeater hint: " + text);
+		helper.assertTrue(text.contains("Signal 0/15") && text.contains("delay"), "Repeater hint: " + text);
 		helper.assertTrue(EasyRedstone.describe(helper.getLevel(), helper.absolutePos(new BlockPos(1, 0, 1))) == null, "Stone has no hint");
 		ServerPlayer player = player(helper, new BlockPos(2, 1, 2));
 		helper.assertTrue(!EasyRedstone.isOn(player), "Easy Redstone is optional (off by default)");

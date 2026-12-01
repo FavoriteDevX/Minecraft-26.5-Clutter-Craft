@@ -49,6 +49,11 @@ public class ThrownWeaponRenderer extends EntityRenderer<ThrownWeapon, ThrownWea
 		poseStack.translate(-0.25F, -0.25F, 0.0F);
 		poseStack.scale(1.1F, 1.1F, 1.1F);
 		state.item.submit(poseStack, submitNodeCollector, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
+		// a second copy turned a quarter around the blade, like the crossed planes of an arrow
+		poseStack.translate(0.25F, 0.25F, 0.0F);
+		poseStack.rotate(Axis.of(new org.joml.Vector3f(1.0F, 1.0F, 0.0F).normalize()).rotationDegrees(90.0F));
+		poseStack.translate(-0.25F, -0.25F, 0.0F);
+		state.item.submit(poseStack, submitNodeCollector, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
 		poseStack.popPose();
 		super.submit(state, poseStack, submitNodeCollector, camera);
 	}

@@ -25,7 +25,7 @@ import org.jspecify.annotations.Nullable;
  */
 public final class MinecartTrains {
 	/** Distance the chain keeps between the centres of two carts. */
-	public static final double LINK_LENGTH = 1.6;
+	public static final double LINK_LENGTH = 2.2;
 	/** Past this distance the chain snaps. */
 	public static final double BREAK_LENGTH = 10.0;
 	public static final double MAX_SELECT_DISTANCE = 6.0;

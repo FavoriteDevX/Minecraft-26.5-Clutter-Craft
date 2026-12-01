@@ -81,7 +81,7 @@ public final class HeldLights {
 			return;
 		}
 		ServerLevel level = server.getLevel(old.dimension());
-		if (level != null) {
+		if (level != null && level.isLoaded(old.pos())) {
 			BlockState state = level.getBlockState(old.pos());
 			if (state.is(Blocks.LIGHT) && light != null && state.getValue(LightBlock.LEVEL) == light.intValue()) {
 				level.setBlock(old.pos(), Blocks.AIR.defaultBlockState(), 3);

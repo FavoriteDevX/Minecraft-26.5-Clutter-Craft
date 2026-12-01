@@ -1,5 +1,6 @@
 package dev.cluttercraft.gameplay;
 
+import dev.cluttercraft.registry.CCAttachments;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.core.particles.ParticleTypes;
@@ -15,7 +16,6 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LightBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.Nullable;
 
 /**
  * Disco Cube: a Sulfur Cube that swallows a Beacon becomes a disco ball. It lights up the room
@@ -28,21 +28,18 @@ public final class DiscoCube {
 	private static final int[] MELODY = {12, 16, 19, 24, 19, 16, 14, 17, 21, 24, 21, 17, 12, 16, 19, 23};
 	private static final int[] COLORS = {0xFF3B3B, 0xFFA43B, 0xFFF23B, 0x3BFF5E, 0x3BC8FF, 0x6E3BFF, 0xF03BFF};
 
-	/** Implemented by the Sulfur Cube mixin: remembers where its light block is. */
-	public interface Holder {
-		@Nullable BlockPos cluttercraft$light();
-
-		void cluttercraft$setLight(@Nullable BlockPos pos);
-	}
-
 	private DiscoCube() {}
 
-	/** Takes the light away when a disco cube is unloaded, killed or picked up in a bucket. */
+	/**
+	 * Takes the light away when a disco cube is killed, discarded or picked up in a bucket. When its
+	 * chunk is only unloaded the light stays (the chunk is going away too) and the saved position lets
+	 * the cube clean it up when it comes back.
+	 */
 	public static void init() {
 		net.fabricmc.fabric.api.event.lifecycle.v1.ServerEntityEvents.ENTITY_UNLOAD.register((entity, level) -> {
-			if (entity instanceof Holder holder && holder.cluttercraft$light() != null) {
-				clearLight(level, holder.cluttercraft$light());
-				holder.cluttercraft$setLight(null);
+			BlockPos light = entity instanceof SulfurCube ? entity.getAttached(CCAttachments.DISCO_LIGHT) : null;
+			if (light != null && entity.getRemovalReason() != null && entity.getRemovalReason().shouldDestroy() && level.isLoaded(light)) {
+				clearLight(level, light);
 			}
 		});
 	}
@@ -88,19 +85,20 @@ public final class DiscoCube {
 	}
 
 	private static void moveLight(ServerLevel level, SulfurCube cube, boolean disco) {
-		Holder holder = (Holder) cube;
-		BlockPos old = holder.cluttercraft$light();
+		BlockPos old = cube.getAttached(CCAttachments.DISCO_LIGHT);
 		BlockPos wanted = disco ? BlockPos.containing(cube.getBoundingBox().getCenter()) : null;
 		if (old != null && old.equals(wanted)) {
 			return;
 		}
 		if (old != null) {
-			clearLight(level, old);
-			holder.cluttercraft$setLight(null);
+			if (level.isLoaded(old)) {
+				clearLight(level, old);
+			}
+			cube.removeAttached(CCAttachments.DISCO_LIGHT);
 		}
-		if (wanted != null && level.getBlockState(wanted).isAir()) {
+		if (wanted != null && level.isLoaded(wanted) && level.getBlockState(wanted).isAir()) {
 			level.setBlock(wanted, Blocks.LIGHT.defaultBlockState().setValue(LightBlock.LEVEL, LIGHT_LEVEL), 3);
-			holder.cluttercraft$setLight(wanted);
+			cube.setAttached(CCAttachments.DISCO_LIGHT, wanted);
 		}
 	}
 

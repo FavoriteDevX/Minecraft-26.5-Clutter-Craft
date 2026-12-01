@@ -21,6 +21,11 @@ public final class CCAttachments {
 		ClutterCraft.id("train_leader"),
 		builder -> builder.persistent(UUIDUtil.CODEC).syncWith(UUIDUtil.STREAM_CODEC, AttachmentSyncPredicate.all()));
 
+	/** Where a Disco Cube's light block is (saved, so a reloaded cube can clean up after itself). */
+	public static final AttachmentType<net.minecraft.core.BlockPos> DISCO_LIGHT = AttachmentRegistry.create(
+		ClutterCraft.id("disco_light"),
+		builder -> builder.persistent(net.minecraft.core.BlockPos.CODEC));
+
 	private CCAttachments() {}
 
 	public static void init() {}

@@ -43,6 +43,7 @@ import net.minecraft.world.phys.HitResult;
 public final class EasyRedstone {
 	public static final double REACH = 6.0;
 	private static final int BAR = 15;
+	private static final int BAR_CELLS = 5;
 
 	private EasyRedstone() {}
 
@@ -140,7 +141,7 @@ public final class EasyRedstone {
 				tip = Component.translatable("hint.cluttercraft.receiver.facing", tip, dir(state.getValue(BlockStateProperties.FACING)));
 			}
 		}
-		return line.append(Component.literal("  ")).append(bar(signal)).append(Component.literal("  ")).append(tip.copy().withStyle(ChatFormatting.GRAY));
+		return line.append(Component.literal(" · ")).append(bar(signal)).append(Component.literal(" · ")).append(tip.copy().withStyle(ChatFormatting.GRAY));
 	}
 
 	public static int output(Level level, BlockPos pos, BlockState state) {
@@ -158,8 +159,9 @@ public final class EasyRedstone {
 	/** "Signal 9/15 |||||||||------" with the lit part in red. */
 	public static MutableComponent bar(int signal) {
 		MutableComponent bar = Component.translatable("hint.cluttercraft.signal", signal).withStyle(ChatFormatting.WHITE).append(" ");
-		bar.append(Component.literal("|".repeat(signal)).withStyle(signal > 0 ? ChatFormatting.RED : ChatFormatting.DARK_GRAY));
-		bar.append(Component.literal("|".repeat(BAR - signal)).withStyle(ChatFormatting.DARK_GRAY));
+		int lit = (signal * BAR_CELLS + BAR - 1) / BAR;
+		bar.append(Component.literal("\u25a0".repeat(lit)).withStyle(ChatFormatting.RED));
+		bar.append(Component.literal("\u25a0".repeat(BAR_CELLS - lit)).withStyle(ChatFormatting.DARK_GRAY));
 		return bar;
 	}
 

@@ -34,6 +34,7 @@ public abstract class AbstractMinecartRendererMixin {
 	@Final
 	private BlockModelResolver blockModelResolver;
 
+
 	@Inject(method = "extractRenderState(Lnet/minecraft/world/entity/vehicle/minecart/AbstractMinecart;Lnet/minecraft/client/renderer/entity/state/MinecartRenderState;F)V",
 		at = @At("TAIL"))
 	private void cluttercraft$extractChain(AbstractMinecart cart, MinecartRenderState state, float partialTicks, CallbackInfo ci) {
@@ -70,12 +71,12 @@ public abstract class AbstractMinecartRendererMixin {
 		float segment = (float) (length / segments);
 		Vec3 dir = offset.scale(1.0 / length);
 		poseStack.pushPose();
-		poseStack.translate(0.0F, 0.42F, 0.0F);
+		poseStack.translate(0.0F, 0.32F, 0.0F);
 		poseStack.rotate(new Quaternionf().rotationTo(0.0F, 1.0F, 0.0F, (float) dir.x, (float) dir.y, (float) dir.z));
 		for (int i = 0; i < segments; i++) {
 			poseStack.pushPose();
 			poseStack.translate(0.0F, i * segment, 0.0F);
-			poseStack.scale(1.0F, segment, 1.0F);
+			poseStack.scale(1.6F, segment, 1.6F);
 			poseStack.translate(-0.5F, 0.0F, -0.5F);
 			model.submit(poseStack, collector, state.lightCoords, OverlayTexture.NO_OVERLAY, 0);
 			poseStack.popPose();

@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import math
 import random
+import zlib
 from pathlib import Path
 
 from PIL import Image
@@ -299,7 +300,7 @@ CAKES = {
 
 
 def cake_textures(name, frost, sponge, toppings):
-    rnd = random.Random(hash(name) & 0xFFFF)
+    rnd = random.Random(zlib.crc32(name.encode()) & 0xFFFF)
     # top: frosting with a slightly darker rim and toppings
     top = Canvas()
     for y in range(16):
@@ -335,7 +336,7 @@ def cake_textures(name, frost, sponge, toppings):
     for i in range(4):
         inner.set(rnd.randrange(16), rnd.randrange(10, 16), sponge[1])
     inner.save(f"block/{name}_cake_inner.png")
-    noise_tile(sponge, hash(name) & 0xFF, blotch=0.15).save(f"block/{name}_cake_bottom.png")
+    noise_tile(sponge, zlib.crc32(name.encode()) & 0xFF, blotch=0.15).save(f"block/{name}_cake_bottom.png")
 
     # item icon: a cake seen from the front-top, like the vanilla icon style (drawn here)
     icon = Canvas()
@@ -728,18 +729,18 @@ def pumpkin_faces():
 # --------------------------------------------------------------------------- gunpowder trail
 
 def gunpowder_trail():
-    for suffix, pal in (("", ramp("2b2b2b", "4a4a4a", "6b6b6b", "8c8c8c")), ("_lit", ramp("7a2a05", "d25b0c", "ff9a1f", "ffe066"))):
+    for suffix, pal in (("", ramp("3a3a3a", "5e5e5e", "858585", "b0b0b0")), ("_lit", ramp("a33a08", "e2650f", "ffa424", "ffe873"))):
         rnd = random.Random(77)
         dot = Canvas()
         for y in range(16):
             for x in range(16):
-                if math.hypot(x - 7.5, y - 7.5) <= 3.2 and rnd.random() < 0.85:
+                if math.hypot(x - 7.5, y - 7.5) <= 3.8 and rnd.random() < 0.9:
                     dot.set(x, y, pal[rnd.randrange(len(pal))])
         dot.save(f"block/gunpowder_trail_dot{suffix}.png")
         line = Canvas()
         for y in range(0, 6):
-            for x in range(6, 10):
-                if rnd.random() < 0.8:
+            for x in range(5, 11):
+                if rnd.random() < 0.85:
                     line.set(x, y, pal[rnd.randrange(len(pal))])
         line.save(f"block/gunpowder_trail_line{suffix}.png")
 
