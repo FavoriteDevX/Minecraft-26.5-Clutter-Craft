@@ -21,6 +21,7 @@ import dev.cluttercraft.registry.CCBlocks;
 import dev.cluttercraft.registry.CCComponents;
 import dev.cluttercraft.registry.CCCreativeTab;
 import dev.cluttercraft.registry.CCEntities;
+import dev.cluttercraft.registry.CCFluids;
 import dev.cluttercraft.registry.CCItems;
 import dev.cluttercraft.registry.CCRecipes;
 import net.fabricmc.api.ModInitializer;
@@ -43,6 +44,7 @@ public final class ClutterCraft implements ModInitializer {
 	public void onInitialize() {
 		CCAttachments.init();
 		CCComponents.init();
+		CCFluids.init();
 		CCBlocks.init();
 		CCBlockEntities.init();
 		CCItems.init();
@@ -68,6 +70,7 @@ public final class ClutterCraft implements ModInitializer {
 		DiscoCube.init();
 		CryingObsidian.init();
 		HeldLights.init();
+		dev.cluttercraft.gameplay.SiftWater.init();
 		LOGGER.info("Clutter Craft loaded: time to put things on the table.");
 	}
 

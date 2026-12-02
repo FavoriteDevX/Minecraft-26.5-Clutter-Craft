@@ -41,6 +41,14 @@ public final class ClutterCraftClient implements ClientModInitializer {
 			return others;
 		};
 
+		// Sift Water: the water textures with a pale, mineral teal tint
+		net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry.register(dev.cluttercraft.registry.CCFluids.SIFT_WATER,
+			dev.cluttercraft.registry.CCFluids.FLOWING_SIFT_WATER, new net.minecraft.client.renderer.block.FluidModel.Unbaked(
+				new net.minecraft.client.resources.model.sprite.Material(net.minecraft.resources.Identifier.withDefaultNamespace("block/water_still")),
+				new net.minecraft.client.resources.model.sprite.Material(net.minecraft.resources.Identifier.withDefaultNamespace("block/water_flow")),
+				new net.minecraft.client.resources.model.sprite.Material(net.minecraft.resources.Identifier.withDefaultNamespace("block/water_overlay")),
+				net.minecraft.client.color.block.BlockTintSources.constant(0xFF7FE0C8)));
+
 		SketchbookItem.openScreen = (stack, hand) -> Minecraft.getInstance().gui.setScreen(new SketchbookScreen(stack, hand));
 	}
 }

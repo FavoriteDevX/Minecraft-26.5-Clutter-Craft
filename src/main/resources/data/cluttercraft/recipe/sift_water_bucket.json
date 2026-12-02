@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:water_bucket",
+    "minecraft:flint",
+    "minecraft:quartz",
+    "minecraft:iron_nugget"
+  ],
+  "result": {
+    "id": "cluttercraft:sift_water_bucket"
+  }
+}

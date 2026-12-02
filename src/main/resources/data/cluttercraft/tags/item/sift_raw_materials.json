@@ -1,0 +1,53 @@
+{
+  "values": [
+    {
+      "id": "#c:ingots",
+      "required": false
+    },
+    {
+      "id": "#c:nuggets",
+      "required": false
+    },
+    {
+      "id": "#c:gems",
+      "required": false
+    },
+    {
+      "id": "#c:raw_materials",
+      "required": false
+    },
+    {
+      "id": "#c:dusts",
+      "required": false
+    },
+    "#minecraft:planks",
+    "#minecraft:logs",
+    "#minecraft:wool",
+    "minecraft:stick",
+    "minecraft:string",
+    "minecraft:leather",
+    "minecraft:flint",
+    "minecraft:paper",
+    "minecraft:coal",
+    "minecraft:charcoal",
+    "minecraft:quartz",
+    "minecraft:amethyst_shard",
+    "minecraft:netherite_scrap",
+    "minecraft:slime_ball",
+    "minecraft:feather",
+    "minecraft:clay_ball",
+    "minecraft:sugar",
+    "minecraft:wheat",
+    "minecraft:bone_meal",
+    "minecraft:blaze_powder",
+    "minecraft:prismarine_shard",
+    "minecraft:copper_ingot",
+    "minecraft:iron_ingot",
+    "minecraft:gold_ingot",
+    "minecraft:netherite_ingot",
+    "minecraft:diamond",
+    "minecraft:emerald",
+    "minecraft:redstone",
+    "minecraft:lapis_lazuli"
+  ]
+}

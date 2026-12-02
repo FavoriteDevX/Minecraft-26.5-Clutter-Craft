@@ -19,6 +19,7 @@ import dev.cluttercraft.registry.CCBlocks;
 import dev.cluttercraft.registry.CCComponents;
 import dev.cluttercraft.registry.CCCreativeTab;
 import dev.cluttercraft.registry.CCEntities;
+import dev.cluttercraft.registry.CCFluids;
 import dev.cluttercraft.registry.CCItems;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -159,6 +160,7 @@ public class ClutterCraftClientGameTest implements FabricClientGameTest {
 			scene("24_held_torch", this::heldTorch);
 			scene("25_sketchbook", this::sketchbook);
 			scene("26_crying_obsidian", this::cryingObsidian);
+			gallery();
 		}
 
 		if (!this.failures.isEmpty()) {
@@ -986,6 +988,908 @@ public class ClutterCraftClientGameTest implements FabricClientGameTest {
 		this.context.runOnClient(minecraft -> minecraft.options.showSubtitles().set(false));
 	}
 
+	// ------------------------------------------------------------------ gallery: more shots of every feature
+
+	private void gallery() {
+		scene("03b_kitchen", this::galleryKitchen);
+		scene("04b_curdling_stages", this::galleryCurdling);
+		scene("05b_eating_cake", this::galleryEatingCake);
+		scene("05c_wedding_cake", this::galleryWeddingCake);
+		scene("06b_emerald_sword_fight", this::galleryEmeraldFight);
+		scene("07b_crossbow_flight", this::galleryCrossbowFlight);
+		scene("08b_trident_ladder", this::galleryTridentLadder);
+		scene("09b_minecart_ride", this::galleryMinecartRide);
+		scene("10b_before_the_splash", this::galleryBeforeSplash);
+		scene("11b_milk_arrows_stuck", this::galleryMilkArrowsStuck);
+		scene("12b_sleeping_in_a_bag", this::gallerySleeping);
+		scene("12c_sleeping_bag_colours", this::galleryBagColours);
+		scene("13b_bedroom", this::galleryBedroom);
+		scene("14b_coop_mining_third_person", this::galleryCoopThirdPerson);
+		scene("15b_disco_party", this::galleryDiscoParty);
+		scene("16b_inside_the_fort", this::galleryInsideFort);
+		scene("16c_pillow_fight", this::galleryPillowFight);
+		scene("17b_easy_redstone_piston", this::galleryRedstoneHints);
+		scene("18b_sifter_chest", this::gallerySifterChest);
+		scene("19b_anvils_before", this::galleryAnvilsBefore);
+		scene("20b_gunpowder_unlit", this::galleryGunpowderUnlit);
+		scene("21b_fusing_recipe", this::galleryFusingRecipe);
+		scene("22b_pumpkin_patch_night", this::galleryPumpkinNight);
+		scene("23b_mixed_slab_path", this::galleryMixedSlabPath);
+		scene("24b_lantern_walk", this::galleryLanternWalk);
+		scene("25b_sketchbook_creeper", this::gallerySketchbookPage);
+		scene("27_sift_water", this::siftWater);
+	}
+
+	private void buildSiftLake(ServerLevel level, int ox) {
+		for (int x = -4; x <= 4; x++) {
+			for (int z = -4; z <= 4; z++) {
+				boolean rim = Math.abs(x) == 4 || Math.abs(z) == 4;
+				level.setBlock(new BlockPos(ox + x, Y - 3, z), Blocks.SAND.defaultBlockState(), 3);
+				level.setBlock(new BlockPos(ox + x, Y - 2, z), rim ? Blocks.SAND.defaultBlockState() : CCFluids.SIFT_WATER_BLOCK.defaultBlockState(), 3);
+				level.setBlock(new BlockPos(ox + x, Y - 1, z), rim ? Blocks.SAND.defaultBlockState() : CCFluids.SIFT_WATER_BLOCK.defaultBlockState(), 3);
+			}
+		}
+		level.setBlock(new BlockPos(ox + 5, Y, -5), Blocks.SUGAR_CANE.defaultBlockState(), 3);
+	}
+
+	private void siftWater() {
+		int ox = origin();
+		build(level -> buildSiftLake(level, ox));
+		run("gamemode spectator @a");
+		run("tp @a " + (ox + 0.5) + " " + (Y + 0.1) + " 3.4 facing " + (ox + 0.5) + " " + (Y - 0.6) + " 0.2");
+		this.context.waitTicks(4);
+		this.world.getConnection().waitForChunksRender(CHUNK_TIMEOUT);
+		this.context.waitTicks(10);
+		Item[] thrown = {Items.COPPER_HELMET, Items.COPPER_CHESTPLATE, Items.COPPER_LEGGINGS, Items.COPPER_BOOTS, Items.IRON_BLOCK, Items.GOLDEN_SWORD};
+		build(level -> {
+			for (int i = 0; i < thrown.length; i++) {
+				double x = ox + 0.5 + (i % 3 - 1) * 1.4;
+				double z = 0.5 + (i / 3 - 0.5) * 1.6;
+				var item = new net.minecraft.world.entity.item.ItemEntity(level, x, Y - 0.6, z, new ItemStack(thrown[i]));
+				item.setDeltaMovement(0, 0, 0);
+				item.setPickUpDelay(600);
+				level.addFreshEntity(item);
+			}
+		});
+		this.context.waitTicks(10);
+		hud(false);
+		save("27_sift_water_lake");
+		boolean done = awaitServer(s -> s.overworld().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+			new AABB(ox - 5, Y - 4, -5, ox + 5, Y + 3, 5)).stream().noneMatch(i -> i.getItem().is(Items.COPPER_CHESTPLATE) || i.getItem().is(Items.IRON_BLOCK)), 160);
+		this.context.waitTicks(50); // give the ingots time to bob up to the surface
+		save("27b_sift_water_after");
+		hud(true);
+		int copper = this.server.computeOnServer(s -> s.overworld().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+			new AABB(ox - 5, Y - 4, -5, ox + 5, Y + 3, 5)).stream().filter(i -> i.getItem().is(Items.COPPER_INGOT)).mapToInt(i -> i.getItem().getCount()).sum());
+		int iron = this.server.computeOnServer(s -> s.overworld().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+			new AABB(ox - 5, Y - 4, -5, ox + 5, Y + 3, 5)).stream().filter(i -> i.getItem().is(Items.IRON_INGOT)).mapToInt(i -> i.getItem().getCount()).sum());
+		check(done && copper == 24 && iron == 9, "Sift Water should turn the copper armour into 24 copper ingots and the iron block into 9 ingots (copper "
+			+ copper + ", iron " + iron + ")");
+		this.server.runOnServer(s -> s.overworld().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+			new AABB(ox - 5, Y - 4, -5, ox + 5, Y + 3, 5)).forEach(Entity::discard));
+
+		// a player throws a copper chestplate in, by hand
+		run("gamemode survival @a");
+		run("clear @a");
+		run("item replace entity @a weapon.mainhand with minecraft:copper_chestplate");
+		tp(ox, Y, 3.6, 180, 40);
+		this.context.waitTicks(6);
+		this.context.getInput().pressKey(options -> options.keyDrop);
+		this.context.waitTicks(5);
+		save("27c_sift_water_throw");
+		boolean thrownIn = awaitServer(s -> s.overworld().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+			new AABB(ox - 5, Y - 4, -5, ox + 5, Y + 3, 5)).stream().anyMatch(i -> i.getItem().is(Items.COPPER_INGOT)), 160);
+		check(thrownIn, "a chestplate thrown into Sift Water by the player should come back as copper ingots");
+		this.context.waitTicks(10);
+		// wade in, scoop the ingots up, and step back out onto the sand: the hotbar shows what the chestplate became
+		Vec3 ingots = this.server.computeOnServer(s -> s.overworld().getEntitiesOfClass(net.minecraft.world.entity.item.ItemEntity.class,
+			new AABB(ox - 5, Y - 4, -5, ox + 5, Y + 3, 5)).stream().filter(i -> i.getItem().is(Items.COPPER_INGOT)).findFirst()
+			.map(Entity::position).orElse(new Vec3(ox + 0.5, Y - 0.5, 1.5)));
+		run(String.format(java.util.Locale.ROOT, "tp @a %.2f %.2f %.2f", ingots.x, ingots.y - 0.3, ingots.z));
+		boolean pickedUp = awaitServer(s -> s.getPlayerList().getPlayers().getFirst().getInventory().countItem(Items.COPPER_INGOT) >= 8, 60);
+		int inHand = this.server.computeOnServer(s -> s.getPlayerList().getPlayers().getFirst().getInventory().countItem(Items.COPPER_INGOT));
+		check(pickedUp && inHand == 8, "the thrown copper chestplate should be worth exactly 8 copper ingots (" + inHand + ")");
+		tp(ox, Y, 3.6, 180, 40);
+		this.context.waitTicks(12);
+		save("27d_sift_water_ingots");
+		run("clear @a");
+	}
+
+	private void galleryKitchen() {
+		int ox = origin();
+		build(level -> {
+			for (int x = -3; x <= 3; x++) {
+				for (int z = -3; z <= 3; z++) {
+					level.setBlock(new BlockPos(ox + x, Y - 1, z), Blocks.OAK_PLANKS.defaultBlockState(), 3);
+				}
+			}
+			for (int x = -1; x <= 1; x++) {
+				level.setBlock(new BlockPos(ox + x, Y, 0), Blocks.DARK_OAK_PLANKS.defaultBlockState(), 3);
+			}
+			level.setBlock(new BlockPos(ox - 1, Y + 1, 0), CCBlocks.PLACED_RABBIT_STEW.defaultBlockState(), 3);
+			level.setBlock(new BlockPos(ox, Y + 1, 0), CCBlocks.CHOCOLATE_CAKE.defaultBlockState(), 3);
+			level.setBlock(new BlockPos(ox + 1, Y + 1, 0), CCBlocks.PLACED_PUMPKIN_PIE.defaultBlockState()
+				.setValue(dev.cluttercraft.block.PumpkinPieBlock.SLICES_EATEN, 2), 3);
+			for (int x = -1; x <= 1; x++) {
+				level.setBlock(new BlockPos(ox + x, Y, -1), Blocks.OAK_STAIRS.defaultBlockState()
+					.setValue(net.minecraft.world.level.block.StairBlock.FACING, Direction.SOUTH), 3);
+			}
+			level.setBlock(new BlockPos(ox - 3, Y, -3), CCBlocks.CHEESE_CAULDRON.defaultBlockState(), 3);
+			level.setBlock(new BlockPos(ox - 2, Y, -3), CCBlocks.MILK_CAULDRON.defaultBlockState().setValue(MilkCauldronBlock.CURDLE, 1), 3);
+			level.setBlock(new BlockPos(ox + 3, Y, -3), CCBlocks.CHEESE_BLOCK.defaultBlockState(), 3);
+			level.setBlock(new BlockPos(ox + 3, Y + 1, -3), CCBlocks.PLACED_BEETROOT_SOUP.defaultBlockState(), 3);
+			level.setBlock(new BlockPos(ox + 2, Y, -3), Blocks.FURNACE.defaultBlockState(), 3);
+			level.setBlock(new BlockPos(ox + 2, Y + 1, -3), CCBlocks.PLACED_MUSHROOM_STEW.defaultBlockState(), 3);
+		});
+		// the player sits down to eat: third person, sneaking with a stew to put on the table
+		run("gamemode survival @a");
+		run("clear @a");
+		run("item replace entity @a weapon.mainhand with minecraft:mushroom_stew");
+		tp(ox, Y, 2, 180, 30);
+		hud(false);
+		camera(CameraType.THIRD_PERSON_BACK);
+		this.context.waitTicks(10);
+		save("03b_kitchen");
+		camera(CameraType.FIRST_PERSON);
+		hud(true);
+	}
+
+	private void galleryCurdling() {
+		int ox = origin();
+		build(level -> {
+			level.setBlock(new BlockPos(ox - 3, Y, 0), Blocks.CAULDRON.defaultBlockState(), 3);
+			for (int stage = 0; stage < 4; stage++) {
+				level.setBlock(new BlockPos(ox - 2 + stage, Y, 0), CCBlocks.MILK_CAULDRON.defaultBlockState().setValue(MilkCauldronBlock.CURDLE, stage), 3);
+			}
+			level.setBlock(new BlockPos(ox + 2, Y, 0), CCBlocks.CHEESE_CAULDRON.defaultBlockState(), 3);
+			level.setBlock(new BlockPos(ox + 3, Y, 0), CCBlocks.CHEESE_BLOCK.defaultBlockState(), 3);
+		});
+		shot("04b_curdling_stages", new Vec3(ox + 0.5, Y + 2.6, 3.4), new Vec3(ox + 0.5, Y + 0.7, 0.5));
+	}
+
+	private void galleryEatingCake() {
+		int ox = origin();
+		build(level -> level.setBlock(new BlockPos(ox, Y, 0), CCBlocks.CHOCOLATE_CAKE.defaultBlockState(), 3));
+		run("gamemode survival @a");
+		run("clear @a");
+		this.server.runOnServer(s -> s.getPlayerList().getPlayers().getFirst().getFoodData().setFoodLevel(10));
+		tp(ox, Y, 1.4, 180, 55);
+		aimAt(new BlockPos(ox, Y, 0));
+		this.context.getInput().pressMouse(MOUSE_RIGHT);
+		this.context.waitTicks(4);
+		this.context.getInput().pressMouse(MOUSE_RIGHT);
+		boolean speed = awaitServer(s -> s.getPlayerList().getPlayers().getFirst().hasEffect(MobEffects.SPEED), 60);
+		check(speed, "a slice of chocolate cake should give Speed");
+		this.context.waitTicks(6);
+		save("05b_eating_cake");
+	}
+
+	private void galleryWeddingCake() {
+		int ox = origin();
+		build(level -> {
+			level.setBlock(new BlockPos(ox, Y, 0), CCBlocks.CHEESECAKE.defaultBlockState(), 3);
+			level.setBlock(new BlockPos(ox, Y + 1, 0), CCBlocks.HONEY_CAKE.defaultBlockState(), 3);
+			level.setBlock(new BlockPos(ox, Y + 2, 0), Blocks.CAKE.defaultBlockState(), 3);
+			level.setBlock(new BlockPos(ox, Y + 3, 0), Blocks.CANDLE_CAKE.defaultBlockState()
+				.setValue(net.minecraft.world.level.block.CandleCakeBlock.LIT, true), 3);
+			level.setBlock(new BlockPos(ox - 2, Y, 0), CCBlocks.CHOCOLATE_CAKE.defaultBlockState(), 3);
+			level.setBlock(new BlockPos(ox - 2, Y + 1, 0), CCBlocks.SWEET_BERRY_CAKE.defaultBlockState(), 3);
+			level.setBlock(new BlockPos(ox + 2, Y, 0), CCBlocks.GLOW_BERRY_CAKE.defaultBlockState(), 3);
+			level.setBlock(new BlockPos(ox + 2, Y + 1, 0), CCBlocks.CARROT_CAKE.defaultBlockState(), 3);
+		});
+		shot("05c_wedding_cake", new Vec3(ox + 0.5, Y + 2.6, 4.2), new Vec3(ox + 0.5, Y + 1.6, 0.5));
+	}
+
+	private void galleryEmeraldFight() {
+		int ox = origin();
+		net.minecraft.world.entity.monster.zombie.Zombie[] zombie = new net.minecraft.world.entity.monster.zombie.Zombie[1];
+		build(level -> {
+			var z = EntityTypes.ZOMBIE.create(level, EntitySpawnReason.COMMAND);
+			z.snapTo(ox + 0.5, Y, -1.5, 0, 0);
+			z.setItemSlot(EquipmentSlot.HEAD, new ItemStack(Items.IRON_HELMET)); // no burning in the sun
+			z.setNoAi(true);
+			z.setPersistenceRequired();
+			level.addFreshEntity(z);
+			zombie[0] = z;
+		});
+		run("gamemode survival @a");
+		run("clear @a");
+		run("item replace entity @a weapon.mainhand with cluttercraft:emerald_sword");
+		run("item replace entity @a weapon.offhand with cluttercraft:emerald_pickaxe");
+		tp(ox, Y, 0.4, 180, 5);
+		this.context.getInput().lookAt(new BlockPos(ox, Y + 1, -2));
+		this.context.waitTicks(8);
+		this.context.getInput().pressMouse(MOUSE_LEFT);
+		this.context.waitTicks(2);
+		save("06b_emerald_sword_fight");
+		boolean hurt = awaitServer(s -> zombie[0].getHealth() < zombie[0].getMaxHealth(), 20);
+		check(hurt, "the emerald sword should hurt the zombie");
+		this.server.runOnServer(s -> zombie[0].discard());
+
+		// third person, facing the camera: the spear in hand, the sword in the other
+		run("item replace entity @a weapon.mainhand with cluttercraft:emerald_spear");
+		run("item replace entity @a weapon.offhand with cluttercraft:emerald_sword");
+		tp(ox, Y, -6, 0, 6);
+		hud(false);
+		camera(CameraType.THIRD_PERSON_FRONT);
+		this.context.waitTicks(10);
+		save("06c_emerald_spear_in_hand");
+		camera(CameraType.FIRST_PERSON);
+		hud(true);
+		run("clear @a");
+	}
+
+	private void galleryCrossbowFlight() {
+		int ox = origin();
+		build(level -> {
+			for (int x = -3; x <= 3; x++) {
+				for (int y = 0; y < 4; y++) {
+					level.setBlock(new BlockPos(ox + x, Y + y, -12), Blocks.TARGET.defaultBlockState(), 3);
+				}
+			}
+		});
+		run("gamemode survival @a");
+		run("clear @a");
+		tp(ox, Y, 2, 180, -1);
+		this.server.runOnServer(s -> {
+			ServerPlayer player = s.getPlayerList().getPlayers().getFirst();
+			ItemStack crossbow = new ItemStack(Items.CROSSBOW);
+			crossbow.enchant(s.registryAccess().lookupOrThrow(Registries.ENCHANTMENT)
+				.getOrThrow(net.minecraft.world.item.enchantment.Enchantments.MULTISHOT), 1);
+			crossbow.set(DataComponents.CHARGED_PROJECTILES, ChargedProjectiles.ofNonEmpty(List.of(new ItemStack(Items.GOLDEN_SWORD),
+				new ItemStack(CCItems.EMERALD_SPEAR), new ItemStack(Items.NETHERITE_AXE))));
+			player.setItemInHand(InteractionHand.MAIN_HAND, crossbow);
+		});
+		this.context.waitTicks(8);
+		this.context.getInput().pressMouse(MOUSE_RIGHT);
+		// freeze the world as soon as the weapons are a few blocks out, then walk the camera round them
+		AABB lane = new AABB(ox - 6, Y - 1, -14, ox + 7, Y + 6, 3);
+		boolean flying = awaitServer(s -> {
+			List<ThrownWeapon> weapons = s.overworld().getEntitiesOfClass(ThrownWeapon.class, lane);
+			if (weapons.size() >= 2 && weapons.stream().allMatch(w -> w.getZ() < 0.5)) {
+				s.tickRateManager().setFrozen(true);
+				return true;
+			}
+			return false;
+		}, 40);
+		Vec3 mid = this.server.computeOnServer(s -> s.overworld().getEntitiesOfClass(ThrownWeapon.class, lane).stream()
+			.map(Entity::position).reduce(Vec3.ZERO, Vec3::add).scale(1.0 / Math.max(1, s.overworld().getEntitiesOfClass(ThrownWeapon.class, lane).size())));
+		check(flying, "multishot should fire a fan of weapons");
+		if (flying) {
+			shot("07b_crossbow_flight", new Vec3(mid.x + 2.6, mid.y + 1.1, mid.z + 2.4), new Vec3(mid.x - 0.4, mid.y - 0.3, mid.z - 5));
+		} else {
+			save("07b_crossbow_flight");
+		}
+		this.server.runOnServer(s -> s.tickRateManager().setFrozen(false));
+		run("clear @a");
+	}
+
+	private void galleryTridentLadder() {
+		int ox = origin();
+		build(level -> {
+			for (int x = -2; x <= 2; x++) {
+				for (int y = 0; y < 10; y++) {
+					level.setBlock(new BlockPos(ox + x, Y + y, 0), Blocks.DEEPSLATE_BRICKS.defaultBlockState(), 3);
+				}
+			}
+			for (int i = 0; i < 8; i++) {
+				int x = (i % 2 == 0) ? -1 : 1;
+				ThrownTrident trident = new ThrownTrident(level, ox + x + 0.5, Y + 1 + i + 0.3, 2.2, new ItemStack(Items.TRIDENT));
+				trident.setDeltaMovement(0, 0, -1.2);
+				level.addFreshEntity(trident);
+			}
+		});
+		this.context.waitTicks(30);
+		run("gamemode survival @a");
+		run("clear @a");
+		Vec3 top = this.server.computeOnServer(s -> s.overworld().getEntitiesOfClass(ThrownTrident.class, new AABB(ox - 4, Y - 1, -2, ox + 4, Y + 12, 4))
+			.stream().filter(t -> t.getY() > Y + 5 && t.getY() < Y + 6.5).findFirst()
+			.map(t -> new Vec3(t.getX(), t.getBoundingBox().maxY, t.getZ() + 0.05)).orElse(null));
+		if (top != null) {
+			// stand on the step with your back to the wall; the front camera then looks back at you and the ladder
+			run("tp @a " + top.x + " " + (top.y + 0.02) + " " + (top.z + 0.15) + " 15 -18");
+			this.context.waitTicks(25);
+		}
+		hud(false);
+		camera(CameraType.THIRD_PERSON_FRONT);
+		this.context.waitTicks(5);
+		save("08b_trident_ladder");
+		camera(CameraType.FIRST_PERSON);
+		hud(true);
+		check(top != null, "the trident ladder should have a step to stand on");
+	}
+
+	private void galleryMinecartRide() {
+		int ox = origin();
+		List<AbstractMinecart> carts = new ArrayList<>();
+		build(level -> {
+			for (int x = -20; x <= 10; x++) {
+				level.setBlock(new BlockPos(ox + x, Y, 0), Blocks.RAIL.defaultBlockState(), 3);
+			}
+			for (int i = 0; i < 5; i++) {
+				AbstractMinecart cart = EntityTypes.MINECART.create(level, EntitySpawnReason.COMMAND);
+				cart.snapTo(ox - 2 - i * MinecartTrains.LINK_LENGTH, Y, 0.5, 0, 0);
+				level.addFreshEntity(cart);
+				carts.add(cart);
+			}
+			for (int i = 1; i < carts.size(); i++) {
+				MinecartTrains.chain(level, carts.get(i - 1), carts.get(i));
+			}
+			for (int i = 1; i < 4; i++) {
+				var villager = EntityTypes.VILLAGER.create(level, EntitySpawnReason.COMMAND);
+				villager.snapTo(carts.get(i).getX(), Y, 0.5, 0, 0);
+				level.addFreshEntity(villager);
+				villager.startRiding(carts.get(i), true, false);
+			}
+		});
+		run("gamemode creative @a");
+		this.server.runOnServer(s -> s.getPlayerList().getPlayers().getFirst().startRiding(carts.getFirst(), true, false));
+		this.context.waitTicks(10);
+		run("gamemode spectator @a");
+		run("tp @a " + (ox - 5) + " " + (Y + 3.2) + " 5.5 facing " + (ox - 6) + " " + Y + " 0.5");
+		this.context.waitTicks(4);
+		this.world.getConnection().waitForChunksRender(CHUNK_TIMEOUT);
+		this.context.waitTicks(15);
+		hud(false);
+		save("09b_minecart_ride");
+		hud(true);
+		this.server.runOnServer(s -> carts.forEach(c -> {
+			c.ejectPassengers();
+			c.discard();
+		}));
+		this.server.runOnServer(s -> s.overworld().getEntitiesOfClass(net.minecraft.world.entity.npc.villager.Villager.class,
+			new AABB(ox - 25, Y - 2, -5, ox + 12, Y + 4, 5)).forEach(Entity::discard));
+	}
+
+	private void galleryBeforeSplash() {
+		int ox = origin();
+		build(level -> {
+			for (int i = 0; i < 3; i++) {
+				Villager villager = EntityTypes.VILLAGER.create(level, EntitySpawnReason.COMMAND);
+				villager.snapTo(ox - 1.5 + i * 1.5, Y, 0.5, 0, 0);
+				villager.setNoAi(true);
+				villager.addEffect(new MobEffectInstance(i == 0 ? MobEffects.POISON : i == 1 ? MobEffects.SPEED : MobEffects.REGENERATION, 2400));
+				villager.addEffect(new MobEffectInstance(MobEffects.JUMP_BOOST, 2400));
+				level.addFreshEntity(villager);
+			}
+		});
+		run("gamemode creative @a");
+		run("clear @a");
+		run("item replace entity @a weapon.mainhand with cluttercraft:splash_potion_of_milk 3");
+		tp(ox, Y, 5, 180, 15);
+		this.context.waitTicks(20);
+		save("10b_before_the_splash");
+		this.server.runOnServer(s -> s.overworld().getEntitiesOfClass(Villager.class, new AABB(ox - 4, Y - 1, -2, ox + 4, Y + 3, 3)).forEach(Entity::discard));
+		run("clear @a");
+	}
+
+	private void galleryMilkArrowsStuck() {
+		int ox = origin();
+		build(level -> {
+			for (int x = -2; x <= 2; x++) {
+				for (int y = 0; y < 3; y++) {
+					level.setBlock(new BlockPos(ox + x, Y + y, -2), Blocks.HAY_BLOCK.defaultBlockState(), 3);
+				}
+			}
+			for (int i = 0; i < 4; i++) {
+				MilkArrow arrow = new MilkArrow(level, ox - 0.9 + i * 0.6, Y + 0.8 + (i % 2) * 0.7, 1.5, new ItemStack(CCItems.MILK_ARROW), null);
+				arrow.setDeltaMovement(0.04 * (i - 1.5), 0.05, -1.6);
+				level.addFreshEntity(arrow);
+			}
+		});
+		this.context.waitTicks(20);
+		shot("11b_milk_arrows_stuck", new Vec3(ox + 2.3, Y + 1.8, 1.4), new Vec3(ox + 0.2, Y + 1.0, -1.0));
+	}
+
+	private void gallerySleeping() {
+		int ox = origin();
+		run("time set 18000");
+		build(level -> {
+			placeBag(level, DyeColor.ORANGE, new BlockPos(ox, Y, 1), Direction.NORTH);
+			level.setBlock(new BlockPos(ox + 2, Y, 0), Blocks.CAMPFIRE.defaultBlockState().setValue(CampfireBlock.LIT, true), 3);
+			level.setBlock(new BlockPos(ox - 2, Y, 0), Blocks.LANTERN.defaultBlockState(), 3);
+		});
+		run("gamemode survival @a");
+		run("clear @a");
+		tp(ox + 1, Y, 2, 135, 40);
+		aimAt(new BlockPos(ox, Y, 1));
+		this.context.getInput().pressMouse(MOUSE_RIGHT);
+		boolean asleep = awaitServer(s -> s.getPlayerList().getPlayers().getFirst().isSleeping(), 60);
+		boolean noSpawn = this.server.computeOnServer(s -> s.getPlayerList().getPlayers().getFirst().getRespawnConfig() == null);
+		check(asleep && noSpawn, "the player should fall asleep in the sleeping bag without setting a spawn point (asleep "
+			+ asleep + ", spawn unchanged " + noSpawn + ")");
+		camera(CameraType.THIRD_PERSON_FRONT);
+		this.context.waitTicks(30);
+		save("12b_sleeping_in_a_bag");
+		camera(CameraType.FIRST_PERSON);
+		this.server.runOnServer(s -> s.getPlayerList().getPlayers().getFirst().stopSleepInBed(true, true));
+		closeScreen();
+		run("time set 6000");
+	}
+
+	private void galleryBagColours() {
+		int ox = origin();
+		build(level -> {
+			DyeColor[] colours = DyeColor.values();
+			for (int i = 0; i < colours.length; i++) {
+				placeBag(level, colours[i], new BlockPos(ox - 8 + i, Y, 1), Direction.NORTH);
+			}
+		});
+		shot("12c_sleeping_bag_colours", new Vec3(ox + 0.5, Y + 6.5, 6.5), new Vec3(ox + 0.5, Y, 0.5));
+	}
+
+	private void galleryBedroom() {
+		int ox = origin();
+		build(level -> {
+			for (int x = -3; x <= 3; x++) {
+				for (int z = -3; z <= 3; z++) {
+					level.setBlock(new BlockPos(ox + x, Y - 1, z), Blocks.SPRUCE_PLANKS.defaultBlockState(), 3);
+					if (Math.abs(x) == 3 || z == -3) {
+						for (int y = 0; y < 4; y++) {
+							level.setBlock(new BlockPos(ox + x, Y + y, z), (y == 1 && Math.abs(x) != 3 && x % 2 == 0)
+								? Blocks.GLASS_PANE.defaultBlockState() : Blocks.STRIPPED_BIRCH_LOG.defaultBlockState(), 3);
+						}
+					}
+				}
+			}
+			HolderGetter<BannerPattern> patterns = level.registryAccess().lookupOrThrow(Registries.BANNER_PATTERN);
+			ServerPlayer player = level.getServer().getPlayerList().getPlayers().getFirst();
+			Object[][] beds = {
+				{DyeColor.LIGHT_BLUE, DyeColor.WHITE, new BannerPatternLayers.Builder().add(patterns.getOrThrow(BannerPatterns.FLOW), DyeColor.LIGHT_BLUE)
+					.add(patterns.getOrThrow(BannerPatterns.BORDER), DyeColor.BLUE).build()},
+				{DyeColor.PINK, DyeColor.PINK, new BannerPatternLayers.Builder().add(patterns.getOrThrow(BannerPatterns.FLOWER), DyeColor.WHITE)
+					.add(patterns.getOrThrow(BannerPatterns.CURLY_BORDER), DyeColor.MAGENTA).build()},
+			};
+			for (int i = 0; i < beds.length; i++) {
+				BlockPos foot = new BlockPos(ox - 1 + i * 2, Y, -1);
+				BlockState state = Blocks.BED.pick((DyeColor) beds[i][0]).defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.NORTH);
+				level.setBlock(foot, state.setValue(BedBlock.PART, BedPart.FOOT), 3);
+				level.setBlock(foot.north(), state.setValue(BedBlock.PART, BedPart.HEAD), 3);
+				ItemStack banner = new ItemStack(Items.BANNER.pick((DyeColor) beds[i][1]));
+				banner.set(DataComponents.BANNER_PATTERNS, (BannerPatternLayers) beds[i][2]);
+				BedSheets.applySheet(level, foot, banner, player);
+			}
+			level.setBlock(new BlockPos(ox, Y, -2), Blocks.LANTERN.defaultBlockState(), 3);
+			level.setBlock(new BlockPos(ox, Y, 1), Blocks.CARPET.pick(DyeColor.WHITE).defaultBlockState(), 3);
+			level.setBlock(new BlockPos(ox + 2, Y, 1), Blocks.FLOWER_POT.defaultBlockState(), 3);
+		});
+		shot("13b_bedroom", new Vec3(ox + 2.3, Y + 2.6, 2.6), new Vec3(ox, Y + 0.4, -1.2));
+	}
+
+	private void galleryCoopThirdPerson() {
+		int ox = origin();
+		BlockPos block = new BlockPos(ox, Y, -2);
+		Mannequin[] friend = new Mannequin[1];
+		build(level -> {
+			level.setBlock(block, Blocks.DEEPSLATE_IRON_ORE.defaultBlockState(), 3);
+			level.setBlock(block.above(), Blocks.DEEPSLATE.defaultBlockState(), 3);
+			Mannequin mannequin = EntityTypes.MANNEQUIN.create(level, EntitySpawnReason.COMMAND);
+			mannequin.snapTo(ox + 1.7, Y, -1.0, 130, 35);
+			mannequin.setYHeadRot(130);
+			mannequin.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(Items.IRON_PICKAXE));
+			level.addFreshEntity(mannequin);
+			friend[0] = mannequin;
+		});
+		run("gamemode survival @a");
+		run("clear @a");
+		run("item replace entity @a weapon.mainhand with cluttercraft:emerald_pickaxe");
+		tp(ox - 0.7, Y, 0.4, 210, 30);
+		this.context.getInput().lookAt(block);
+		hud(false);
+		camera(CameraType.THIRD_PERSON_BACK);
+		this.context.waitTicks(10);
+		this.context.getInput().holdMouse(MOUSE_LEFT);
+		for (int tick = 0; tick < 7; tick++) {
+			int stage = Math.min(9, 2 + tick);
+			this.server.runOnServer(s -> {
+				s.overworld().destroyBlockProgress(friend[0].getId(), block, stage);
+				friend[0].swing(InteractionHand.MAIN_HAND, SwingAnimation.DEFAULT, false);
+			});
+			this.context.waitTicks(1);
+		}
+		save("14b_coop_mining_third_person");
+		this.context.getInput().releaseMouse(MOUSE_LEFT);
+		camera(CameraType.FIRST_PERSON);
+		hud(true);
+		this.server.runOnServer(s -> {
+			s.overworld().destroyBlockProgress(friend[0].getId(), block, -1);
+			friend[0].discard();
+		});
+	}
+
+	private void galleryDiscoParty() {
+		int ox = origin();
+		run("time set 18000");
+		build(level -> {
+			for (int x = -6; x <= 6; x++) {
+				for (int z = -6; z <= 6; z++) {
+					for (int y = -1; y <= 5; y++) {
+						boolean shell = Math.abs(x) == 6 || Math.abs(z) == 6 || y == -1 || y == 5;
+						BlockState floor = ((x + z) & 1) == 0 ? Blocks.CONCRETE.pick(DyeColor.BLACK).defaultBlockState()
+							: Blocks.CONCRETE.pick(DyeColor.WHITE).defaultBlockState();
+						level.setBlock(new BlockPos(ox + x, Y + y, z), y == -1 ? floor : shell ? Blocks.CONCRETE.pick(DyeColor.BLACK).defaultBlockState()
+							: Blocks.AIR.defaultBlockState(), 3);
+					}
+				}
+			}
+			int[][] spots = {{-2, -1, 2}, {2, 1, 3}, {0, -3, 1}};
+			for (int[] spot : spots) {
+				SulfurCube cube = EntityTypes.SULFUR_CUBE.create(level, EntitySpawnReason.COMMAND);
+				cube.setSize(spot[2], true);
+				cube.snapTo(ox + spot[0] + 0.5, Y, spot[1] + 0.5, 0, 0);
+				cube.setPersistenceRequired();
+				cube.setItemSlot(EquipmentSlot.BODY, new ItemStack(Items.BEACON));
+				level.addFreshEntity(cube);
+			}
+			for (int i = 0; i < 3; i++) {
+				Villager villager = EntityTypes.VILLAGER.create(level, EntitySpawnReason.COMMAND);
+				villager.snapTo(ox - 3 + i * 3 + 0.5, Y, 3.5, 180, 0);
+				villager.setNoAi(true);
+				level.addFreshEntity(villager);
+			}
+		});
+		run("gamemode spectator @a");
+		run("tp @a " + (ox + 4.5) + " " + (Y + 2.8) + " 4.5 facing " + (ox + 0.5) + " " + (Y + 0.5) + " 0.5");
+		this.context.waitTicks(4);
+		this.world.getConnection().waitForChunksRender(CHUNK_TIMEOUT);
+		this.context.waitTicks(60);
+		hud(false);
+		save("15b_disco_party");
+		hud(true);
+		this.server.runOnServer(s -> {
+			s.overworld().getEntitiesOfClass(SulfurCube.class, new AABB(ox - 7, Y - 2, -7, ox + 7, Y + 7, 7)).forEach(Entity::discard);
+			s.overworld().getEntitiesOfClass(Villager.class, new AABB(ox - 7, Y - 2, -7, ox + 7, Y + 7, 7)).forEach(Entity::discard);
+		});
+		run("time set 6000");
+	}
+
+	private void buildFort(ServerLevel level, int ox) {
+		DyeColor[] colors = {DyeColor.RED, DyeColor.YELLOW, DyeColor.LIGHT_BLUE, DyeColor.PINK, DyeColor.LIME, DyeColor.ORANGE, DyeColor.PURPLE};
+		int c = 0;
+		for (int x = -2; x <= 2; x++) {
+			for (int z = -2; z <= 1; z++) {
+				boolean wall = Math.abs(x) == 2 || z == -2 || z == 1;
+				if (!wall || (z == 1 && x == 0)) {
+					continue;
+				}
+				for (int h = 0; h < 4; h++) {
+					Cushion cushion = EntityTypes.CUSHION.create(level, EntitySpawnReason.COMMAND);
+					cushion.setColor(colors[(c + h) % colors.length]);
+					cushion.snapTo(ox + x + 0.5, Y + h * 0.25, z + 0.5, (x + z) * 90, 0);
+					level.addFreshEntity(cushion);
+				}
+				c++;
+			}
+		}
+		for (int x = -2; x <= 2; x++) {
+			for (int z = -2; z <= 1; z++) {
+				level.setBlock(new BlockPos(ox + x, Y + 1, z), ((x + z) % 2 == 0 ? CCBlocks.FORT_BLANKETS.get(DyeColor.BLUE)
+					: CCBlocks.FORT_BLANKETS.get(DyeColor.WHITE)).defaultBlockState(), 3);
+			}
+		}
+	}
+
+	private void galleryInsideFort() {
+		int ox = origin();
+		build(level -> {
+			buildFort(level, ox);
+			level.setBlock(new BlockPos(ox - 1, Y, 0), Blocks.LANTERN.defaultBlockState(), 3);
+			Cushion seat = EntityTypes.CUSHION.create(level, EntitySpawnReason.COMMAND);
+			seat.setColor(DyeColor.GREEN);
+			seat.snapTo(ox + 1.5, Y, 0.5, 0, 0);
+			level.addFreshEntity(seat);
+		});
+		// the inside is 3 wide, 2 deep and 1 tall: sit low against the back wall and look out of the door
+		run("gamemode spectator @a");
+		run("tp @a " + (ox + 0.5) + " " + (Y + 0.55 - 1.62) + " -0.75 facing " + (ox + 0.5) + " " + (Y + 0.2) + " 5");
+		this.context.waitTicks(4);
+		this.world.getConnection().waitForChunksRender(CHUNK_TIMEOUT);
+		this.context.waitTicks(20);
+		hud(false);
+		save("16b_inside_the_fort");
+		hud(true);
+	}
+
+	private void galleryPillowFight() {
+		int ox = origin();
+		Villager[] target = new Villager[1];
+		build(level -> {
+			Villager villager = EntityTypes.VILLAGER.create(level, EntitySpawnReason.COMMAND);
+			villager.snapTo(ox + 0.5, Y, -1.5, 0, 0);
+			villager.addEffect(new MobEffectInstance(MobEffects.SLOWNESS, 2400, 6, false, false)); // stays put, but can still be knocked back
+			level.addFreshEntity(villager);
+			target[0] = villager;
+		});
+		run("gamemode survival @a");
+		run("clear @a");
+		this.server.runOnServer(s -> s.getPlayerList().getPlayers().getFirst()
+			.setItemInHand(InteractionHand.MAIN_HAND, new ItemStack(Items.CUSHION.pick(DyeColor.PINK), 4)));
+		tp(ox, Y, 0.4, 180, 10);
+		this.context.getInput().lookAt(new BlockPos(ox, Y + 1, -2));
+		this.context.waitTicks(10);
+		double before = this.server.computeOnServer(s -> target[0].getZ());
+		float health = this.server.computeOnServer(s -> target[0].getHealth());
+		this.context.getInput().pressMouse(MOUSE_LEFT);
+		this.context.waitTicks(3);
+		save("16c_pillow_fight");
+		this.context.waitTicks(10);
+		double after = this.server.computeOnServer(s -> target[0].getZ());
+		float healthAfter = this.server.computeOnServer(s -> target[0].getHealth());
+		check(before - after > 0.5 && healthAfter == health, "a cushion hit knocks back without damage (moved " + (before - after) + ", health "
+			+ health + " -> " + healthAfter + ")");
+		this.server.runOnServer(s -> target[0].discard());
+		run("clear @a");
+	}
+
+	private void galleryRedstoneHints() {
+		int ox = origin();
+		build(level -> {
+			for (int x = -3; x <= 3; x++) {
+				level.setBlock(new BlockPos(ox + x, Y - 1, 0), Blocks.SMOOTH_STONE.defaultBlockState(), 3);
+			}
+			level.setBlock(new BlockPos(ox - 1, Y, 0), Blocks.REDSTONE_BLOCK.defaultBlockState(), 3);
+			level.setBlock(new BlockPos(ox, Y, 0), Blocks.STICKY_PISTON.defaultBlockState()
+				.setValue(net.minecraft.world.level.block.piston.PistonBaseBlock.FACING, Direction.UP), 3);
+			level.setBlock(new BlockPos(ox + 2, Y, 0), Blocks.OBSERVER.defaultBlockState()
+				.setValue(net.minecraft.world.level.block.ObserverBlock.FACING, Direction.EAST), 3);
+			level.setBlock(new BlockPos(ox - 3, Y, 0), Blocks.REDSTONE_LAMP.defaultBlockState(), 3);
+		});
+		run("gamemode creative @a");
+		run("clear @a");
+		run("execute as @a run easyredstone on");
+		tp(ox, Y, 2, 180, 35);
+		aimAt(new BlockPos(ox, Y, 0));
+		this.context.waitTicks(14);
+		save("17b_easy_redstone_piston");
+		aimAt(new BlockPos(ox + 2, Y, 0));
+		this.context.waitTicks(14);
+		save("17c_easy_redstone_observer");
+		aimAt(new BlockPos(ox - 3, Y, 0));
+		this.context.waitTicks(14);
+		save("17d_easy_redstone_lamp");
+		run("execute as @a run easyredstone off");
+	}
+
+	private void gallerySifterChest() {
+		int ox = origin();
+		build(level -> {
+			level.setBlock(new BlockPos(ox, Y, 0), Blocks.CHEST.defaultBlockState(), 3);
+			level.setBlock(new BlockPos(ox, Y + 1, 0), CCBlocks.SIFTER.defaultBlockState().setValue(HorizontalDirectionalBlock.FACING, Direction.SOUTH), 3);
+			level.getBlockEntity(new BlockPos(ox, Y + 1, 0), CCBlockEntities.SIFTER).ifPresent(s -> s.insert(new ItemStack(Items.GRAVEL, 64), false));
+		});
+		for (int i = 0; i < 24; i++) {
+			this.server.runOnServer(s -> s.overworld().getBlockEntity(new BlockPos(ox, Y + 1, 0), CCBlockEntities.SIFTER).ifPresent(SifterBlockEntity::shake));
+			this.context.waitTicks(2);
+		}
+		run("gamemode survival @a");
+		run("clear @a");
+		tp(ox, Y, 2, 180, 50);
+		aimAt(new BlockPos(ox, Y, 0));
+		this.context.getInput().pressMouse(MOUSE_RIGHT);
+		this.context.waitTicks(10);
+		this.context.getInput().setCursorPos(8, 8);
+		this.context.waitTicks(3);
+		save("18b_sifter_chest");
+		boolean found = this.context.computeOnClient(minecraft -> minecraft.player.containerMenu.getItems().stream()
+			.anyMatch(stack -> !stack.isEmpty() && !stack.is(Items.GRAVEL)));
+		check(found, "the sifter should have dropped its finds into the chest below");
+		closeScreen();
+	}
+
+	private void galleryAnvilsBefore() {
+		int ox = origin();
+		build(level -> {
+			level.setBlock(new BlockPos(ox - 2, Y, 0), Blocks.DAMAGED_ANVIL.defaultBlockState().setValue(AnvilBlock.FACING, Direction.EAST), 3);
+			level.setBlock(new BlockPos(ox, Y, 0), Blocks.CHIPPED_ANVIL.defaultBlockState().setValue(AnvilBlock.FACING, Direction.EAST), 3);
+			level.setBlock(new BlockPos(ox + 2, Y, 0), Blocks.ANVIL.defaultBlockState().setValue(AnvilBlock.FACING, Direction.EAST), 3);
+		});
+		shot("19b_anvils_before", new Vec3(ox + 0.5, Y + 2.0, 3.0), new Vec3(ox + 0.5, Y + 0.4, 0.5));
+	}
+
+	private void galleryGunpowderUnlit() {
+		int ox = origin();
+		build(level -> {
+			for (int x = -4; x <= 4; x++) {
+				for (int z = -3; z <= 3; z++) {
+					level.setBlock(new BlockPos(ox + x, Y - 1, z), Blocks.STONE_BRICKS.defaultBlockState(), 3);
+				}
+			}
+			int[][] path = {{-4, 2}, {-3, 2}, {-2, 2}, {-1, 2}, {-1, 1}, {-1, 0}, {0, 0}, {1, 0}, {1, -1}, {1, -2}, {2, -2}};
+			for (int[] p : path) {
+				level.setBlock(new BlockPos(ox + p[0], Y, p[1]), CCBlocks.GUNPOWDER_TRAIL.defaultBlockState(), 3);
+			}
+			level.setBlock(new BlockPos(ox + 3, Y, -2), Blocks.TNT.defaultBlockState(), 3);
+			level.setBlock(new BlockPos(ox + 3, Y, -3), Blocks.TNT.defaultBlockState(), 3);
+			level.setBlock(new BlockPos(ox + 2, Y, -3), Blocks.TNT.defaultBlockState(), 3);
+		});
+		run("gamemode survival @a");
+		run("clear @a");
+		run("item replace entity @a weapon.mainhand with minecraft:flint_and_steel");
+		run("item replace entity @a weapon.offhand with minecraft:gunpowder 16");
+		tp(ox - 4, Y, 4, 200, 45);
+		this.context.getInput().lookAt(new BlockPos(ox - 4, Y, 2));
+		this.context.waitTicks(10);
+		save("20b_gunpowder_unlit");
+		this.context.getInput().pressMouse(MOUSE_RIGHT);
+		boolean lit = awaitServer(s -> s.overworld().getBlockState(new BlockPos(ox - 3, Y, 2)).isAir()
+			|| s.overworld().getBlockState(new BlockPos(ox - 3, Y, 2)).getValue(GunpowderTrailBlock.LIT), 60);
+		check(lit, "flint and steel should light the trail");
+		this.context.waitTicks(4);
+		run("gamemode spectator @a");
+		this.context.waitTicks(2);
+		save("20c_gunpowder_burning");
+		awaitServer(s -> !s.overworld().getEntitiesOfClass(PrimedTnt.class, new AABB(ox - 6, Y - 2, -6, ox + 6, Y + 4, 6)).isEmpty(), 80);
+		this.server.runOnServer(s -> s.overworld().getEntitiesOfClass(PrimedTnt.class, new AABB(ox - 6, Y - 2, -6, ox + 6, Y + 4, 6))
+			.forEach(Entity::discard));
+		run("clear @a");
+	}
+
+	private void galleryFusingRecipe() {
+		int ox = origin();
+		build(level -> level.setBlock(new BlockPos(ox, Y, 0), Blocks.CRAFTING_TABLE.defaultBlockState(), 3));
+		run("gamemode survival @a");
+		run("clear @a");
+		tp(ox, Y, 2, 180, 45);
+		aimAt(new BlockPos(ox, Y, 0));
+		this.context.getInput().pressMouse(MOUSE_RIGHT);
+		this.context.waitTicks(10);
+		this.server.runOnServer(s -> {
+			ServerPlayer player = s.getPlayerList().getPlayers().getFirst();
+			if (player.containerMenu instanceof net.minecraft.world.inventory.CraftingMenu menu) {
+				menu.getSlot(1).set(new ItemStack(CCItems.EMERALD_SWORD));
+				menu.getSlot(5).set(new ItemStack(Items.DIAMOND));
+				menu.broadcastChanges();
+			}
+		});
+		this.context.waitTicks(8);
+		this.context.runOnClient(minecraft -> {
+			double scale = minecraft.getWindow().getGuiScale();
+			int left = (minecraft.getWindow().getGuiScaledWidth() - 176) / 2;
+			int top = (minecraft.getWindow().getGuiScaledHeight() - 166) / 2;
+			GLFW_POS[0] = (left + 124 + 8) * scale;
+			GLFW_POS[1] = (top + 35 + 8) * scale;
+		});
+		this.context.getInput().setCursorPos(GLFW_POS[0], GLFW_POS[1]);
+		this.context.waitTicks(6);
+		save("21b_fusing_recipe");
+		boolean result = this.server.computeOnServer(s -> s.getPlayerList().getPlayers().getFirst().containerMenu.getSlot(0).getItem()
+			.has(CCComponents.FUSED_MATERIAL));
+		check(result, "emerald sword + diamond in the crafting grid should give a fused sword");
+		closeScreen();
+		run("clear @a");
+	}
+
+	private void galleryPumpkinNight() {
+		int ox = origin();
+		run("time set 15000");
+		build(level -> {
+			List<Block> faces = new ArrayList<>();
+			faces.add(Blocks.JACK_O_LANTERN);
+			faces.addAll(CCBlocks.LANTERN_FACES.values());
+			faces.addAll(CCBlocks.CARVED_FACES.values());
+			java.util.Random random = new java.util.Random(26);
+			for (int i = 0; i < faces.size(); i++) {
+				int x = ox - 5 + random.nextInt(11);
+				int z = -4 + random.nextInt(5);
+				level.setBlock(new BlockPos(x, Y, z), faces.get(i).defaultBlockState()
+					.setValue(CarvedPumpkinBlock.FACING, Direction.SOUTH), 3);
+			}
+			for (int i = 0; i < 6; i++) {
+				level.setBlock(new BlockPos(ox - 5 + random.nextInt(11), Y, -4 + random.nextInt(5)), Blocks.PUMPKIN.defaultBlockState(), 3);
+			}
+			level.setBlock(new BlockPos(ox - 6, Y, -5), Blocks.HAY_BLOCK.defaultBlockState(), 3);
+		});
+		shot("22b_pumpkin_patch_night", new Vec3(ox + 0.5, Y + 2.6, 5.5), new Vec3(ox + 0.5, Y + 0.4, -2.0));
+		run("time set 6000");
+	}
+
+	private void galleryMixedSlabPath() {
+		int ox = origin();
+		BlockState[] bottoms = {Blocks.SMOOTH_STONE_SLAB.defaultBlockState(), Blocks.OAK_SLAB.defaultBlockState(), Blocks.BRICK_SLAB.defaultBlockState()};
+		BlockState[] tops = {Blocks.MOSSY_STONE_BRICK_SLAB.defaultBlockState(), Blocks.BIRCH_SLAB.defaultBlockState(), Blocks.MUD_BRICK_SLAB.defaultBlockState()};
+		build(level -> {
+			for (int x = -3; x <= 3; x++) {
+				for (int z = -3; z <= 1; z++) {
+					BlockPos pos = new BlockPos(ox + x, Y - 1, z);
+					int i = Math.floorMod(x + z, 3);
+					level.setBlock(pos, bottoms[i].setValue(SlabBlock.TYPE, SlabType.BOTTOM), 3);
+					MixedSlabs.merge(level, pos, bottoms[i], tops[Math.floorMod(x * 2 + z, 3)]);
+				}
+			}
+			for (int y = 0; y < 3; y++) {
+				for (int x = -3; x <= 3; x++) {
+					BlockPos pos = new BlockPos(ox + x, Y + y, -4);
+					level.setBlock(pos, Blocks.DEEPSLATE_TILE_SLAB.defaultBlockState().setValue(SlabBlock.TYPE, SlabType.BOTTOM), 3);
+					MixedSlabs.merge(level, pos, Blocks.DEEPSLATE_TILE_SLAB.defaultBlockState(),
+						(x + y) % 2 == 0 ? Blocks.SPRUCE_SLAB.defaultBlockState() : Blocks.POLISHED_ANDESITE_SLAB.defaultBlockState());
+				}
+			}
+		});
+		run("gamemode creative @a");
+		run("clear @a");
+		run("item replace entity @a weapon.mainhand with minecraft:cherry_slab");
+		tp(ox, Y, 0, 180, 25);
+		hud(false);
+		camera(CameraType.THIRD_PERSON_BACK);
+		this.context.waitTicks(15);
+		save("23b_mixed_slab_path");
+		camera(CameraType.FIRST_PERSON);
+		hud(true);
+	}
+
+	private void galleryLanternWalk() {
+		int ox = origin();
+		run("time set 18000");
+		run("place feature minecraft:oak " + (ox - 4) + " " + Y + " -3");
+		run("place feature minecraft:birch " + (ox + 4) + " " + Y + " -4");
+		run("place feature minecraft:oak " + (ox + 1) + " " + Y + " -7");
+		run("gamemode survival @a");
+		run("clear @a");
+		run("item replace entity @a weapon.offhand with minecraft:lantern");
+		run("item replace entity @a weapon.mainhand with cluttercraft:emerald_sword");
+		tp(ox, Y, 0, 180, 15);
+		this.context.waitTicks(20);
+		hud(false);
+		camera(CameraType.THIRD_PERSON_FRONT);
+		this.context.waitTicks(10);
+		save("24b_lantern_walk");
+		camera(CameraType.FIRST_PERSON);
+		hud(true);
+		run("clear @a");
+		this.context.waitTicks(4);
+		run("time set 6000");
+	}
+
+	private void gallerySketchbookPage() {
+		run("gamemode creative @a");
+		run("clear @a");
+		tp(origin(), Y, 0, 0, 0);
+		this.server.runOnServer(s -> {
+			ItemStack book = new ItemStack(CCItems.SKETCHBOOK);
+			book.set(CCComponents.SKETCH, new Sketch(List.of(drawing(), creeper(), Sketch.blankPage())));
+			s.getPlayerList().getPlayers().getFirst().setItemInHand(InteractionHand.MAIN_HAND, book);
+		});
+		this.context.waitTicks(5);
+		this.context.getInput().pressMouse(MOUSE_RIGHT);
+		this.context.waitTicks(10);
+		this.context.runOnClient(minecraft -> {
+			if (minecraft.gui.screen() instanceof dev.cluttercraft.client.SketchbookScreen screen) {
+				screen.showPage(1);
+				screen.setTool(dev.cluttercraft.client.SketchbookScreen.Tool.FILL);
+				screen.setColor(12);
+			}
+		});
+		this.context.getInput().setCursorPos(8, 8);
+		this.context.waitTicks(4);
+		save("25b_sketchbook_creeper");
+		closeScreen();
+		run("clear @a");
+	}
+
+	/** A creeper face on a grass-green page, drawn with the sketchbook palette. */
+	private static String creeper() {
+		char[] px = new char[Sketch.PIXELS];
+		String[] face = {
+			"........",
+			".##..##.",
+			".##..##.",
+			"...##...",
+			"..####..",
+			"..####..",
+			"..#..#..",
+			"........"};
+		for (int y = 0; y < Sketch.SIZE; y++) {
+			for (int x = 0; x < Sketch.SIZE; x++) {
+				int c = ((x * 7 + y * 13) % 5 == 0) ? 14 : ((x * 3 + y * 5) % 7 == 0 ? 12 : 13);
+				if (face[y / 4].charAt(x / 4) == '#') {
+					c = (x + y) % 6 == 0 ? 2 : 1;
+				}
+				px[y * Sketch.SIZE + x] = Sketch.ALPHABET.charAt(c);
+			}
+		}
+		return new String(px);
+	}
+
 	// ------------------------------------------------------------------ helpers
 
 	private static String drawing() {
@@ -1064,6 +1968,10 @@ public class ClutterCraftClientGameTest implements FabricClientGameTest {
 
 	private void scene(String name, Scene scene) {
 		this.sceneIndex++;
+		String only = System.getenv("CLUTTER_CRAFT_SCENES"); // optional comma-separated filter, for re-shooting a few scenes
+		if (only != null && !only.isBlank() && java.util.Arrays.stream(only.split(",")).noneMatch(name::startsWith)) {
+			return;
+		}
 		closeScreen();
 		try {
 			scene.run();
@@ -1077,6 +1985,7 @@ public class ClutterCraftClientGameTest implements FabricClientGameTest {
 			});
 		}
 		if (this.server != null) {
+			run("effect clear @a"); // a cake's effect would otherwise swirl right in front of the next scene's camera
 			this.context.getInput().releaseShift();
 			camera(CameraType.FIRST_PERSON);
 			hud(true);

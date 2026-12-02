@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "cluttercraft:item/sift_water_bucket"
+  }
+}

@@ -64,8 +64,15 @@ public final class CushionForts {
 	}
 
 	public static void pillowHit(ServerLevel level, Player player, LivingEntity target, ItemStack cushion) {
-		float yaw = player.getYRot() * Mth.DEG_TO_RAD;
-		target.knockback(1.1, Mth.sin(yaw), -Mth.cos(yaw), level.damageSources().playerAttack(player), 0.0F);
+		// pushed straight away from the player (knockback subtracts the vector it is given)
+		double dx = target.getX() - player.getX();
+		double dz = target.getZ() - player.getZ();
+		if (dx * dx + dz * dz < 1.0E-4) {
+			float yaw = player.getYRot() * Mth.DEG_TO_RAD;
+			dx = -Mth.sin(yaw);
+			dz = Mth.cos(yaw);
+		}
+		target.knockback(1.1, -dx, -dz, level.damageSources().playerAttack(player), 0.0F);
 		target.needsSync = true;
 		var color = cushion.getOrDefault(net.minecraft.core.component.DataComponents.CUSHION_COLOR, net.minecraft.world.item.DyeColor.WHITE);
 		level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, Blocks.WOOL.pick(color).defaultBlockState()),

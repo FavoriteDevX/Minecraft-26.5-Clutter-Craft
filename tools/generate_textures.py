@@ -597,6 +597,30 @@ def milk_arrow():
     ent.save("entity/projectiles/milk_arrow.png")
 
 
+def sift_water_bucket():
+    """A plain iron-grey bucket (drawn here) holding pale, mineral-teal Sift Water."""
+    cv = Canvas()
+    metal = ramp("4a4f55", "6f767d", "9aa2aa", "c7ced5")
+    water = ramp("3fae98", "5fcab3", "8fe3cf", "c4f5ea")
+    for y in range(4, 15):
+        half = 6 - (y - 4) * 0.25
+        for x in range(16):
+            if abs(x + 0.5 - 8) <= half:
+                cv.set(x, y, metal[1] if x < 8 else metal[2])
+    for x in range(3, 13):
+        cv.set(x, 4, metal[3])
+        cv.set(x, 5, water[2] if 4 <= x <= 11 else metal[3])
+        cv.set(x, 6, water[1] if 4 <= x <= 11 else metal[2])
+    for x, y in [(5, 5), (9, 6), (7, 5)]:
+        cv.set(x, y, water[3])
+    for x in range(4, 12):
+        cv.set(x, 1 if x in (4, 11) else 0, metal[0]) if False else None
+    for x, y in [(3, 3), (4, 2), (5, 1), (6, 1), (7, 1), (8, 1), (9, 1), (10, 1), (11, 2), (12, 3)]:
+        cv.set(x, y, metal[0])
+    cv.outer_outline(hexc("2a2e33"))
+    cv.save("item/sift_water_bucket.png")
+
+
 def main():
     cheese_textures()
     bowl_textures()
@@ -611,6 +635,7 @@ def main():
     gunpowder_trail()
     books_and_icon()
     milk_arrow()
+    sift_water_bucket()
     print("textures written to", TEX)
 
 

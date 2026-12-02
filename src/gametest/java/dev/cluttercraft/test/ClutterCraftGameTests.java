@@ -45,6 +45,7 @@ import net.minecraft.world.entity.EntitySpawnReason;
 import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.decoration.Cushion;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.item.PrimedTnt;
 import net.minecraft.world.entity.monster.cubemob.SulfurCube;
 import net.minecraft.world.entity.monster.zombie.Zombie;
@@ -496,6 +497,40 @@ public class ClutterCraftGameTests {
 		helper.assertTrue(Blocks.CRYING_OBSIDIAN.defaultBlockState().getSoundType().getBreakSound()
 			== Blocks.OBSIDIAN.defaultBlockState().getSoundType().getBreakSound(), "Breaking still sounds like obsidian");
 		helper.succeed();
+	}
+
+	@GameTest
+	public void siftWaterKnowsWhatThingsAreMadeOf(GameTestHelper helper) {
+		ServerLevel level = helper.getLevel();
+		List<ItemStack> chestplate = dev.cluttercraft.gameplay.SiftWater.breakDown(level, new ItemStack(Items.COPPER_CHESTPLATE));
+		helper.assertTrue(chestplate != null && chestplate.size() == 1 && chestplate.getFirst().is(Items.COPPER_INGOT)
+			&& chestplate.getFirst().getCount() == 8, "Copper Chestplate -> 8 Copper Ingots (got " + chestplate + ")");
+		List<ItemStack> block = dev.cluttercraft.gameplay.SiftWater.breakDown(level, new ItemStack(Items.IRON_BLOCK));
+		helper.assertTrue(block != null && block.getFirst().is(Items.IRON_INGOT) && block.getFirst().getCount() == 9, "Iron Block -> 9 Iron Ingots");
+		ItemStack worn = new ItemStack(Items.COPPER_HELMET);
+		worn.setDamageValue(worn.getMaxDamage() / 2);
+		List<ItemStack> half = dev.cluttercraft.gameplay.SiftWater.breakDown(level, worn);
+		helper.assertTrue(half != null && half.getFirst().getCount() == 2, "A half-worn Copper Helmet gives back 2 of its 5 ingots (got " + half + ")");
+		helper.assertTrue(dev.cluttercraft.gameplay.SiftWater.breakDown(level, new ItemStack(Items.IRON_INGOT)) == null, "Raw materials stay as they are");
+		helper.succeed();
+	}
+
+	@GameTest(maxTicks = 200)
+	public void armourThrownInSiftWaterTurnsBackIntoIngots(GameTestHelper helper) {
+		for (int x = 0; x < 3; x++) {
+			for (int z = 0; z < 3; z++) {
+				helper.setBlock(new BlockPos(x, 1, z), dev.cluttercraft.registry.CCFluids.SIFT_WATER_BLOCK);
+			}
+		}
+		Vec3 drop = Vec3.atCenterOf(helper.absolutePos(new BlockPos(1, 2, 1)));
+		ItemEntity chestplate = new ItemEntity(helper.getLevel(), drop.x, drop.y, drop.z, new ItemStack(Items.COPPER_CHESTPLATE));
+		helper.getLevel().addFreshEntity(chestplate);
+		helper.succeedWhen(() -> {
+			List<ItemEntity> items = helper.getLevel().getEntitiesOfClass(ItemEntity.class, new AABB(helper.absolutePos(BlockPos.ZERO)).inflate(6));
+			int ingots = items.stream().filter(i -> i.getItem().is(Items.COPPER_INGOT)).mapToInt(i -> i.getItem().getCount()).sum();
+			helper.assertTrue(chestplate.isRemoved() && ingots == 8, "The chestplate should dissolve into 8 copper ingots (" + ingots + ")");
+			items.forEach(ItemEntity::discard);
+		});
 	}
 
 	@GameTest

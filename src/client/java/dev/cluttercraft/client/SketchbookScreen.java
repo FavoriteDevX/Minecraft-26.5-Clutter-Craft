@@ -53,6 +53,10 @@ public class SketchbookScreen extends Screen {
 		return this.page;
 	}
 
+	public void showPage(int page) {
+		this.page = Math.max(0, Math.min(Sketch.MAX_PAGES - 1, page));
+	}
+
 	public char[] pixels() {
 		return this.pages.get(this.page);
 	}

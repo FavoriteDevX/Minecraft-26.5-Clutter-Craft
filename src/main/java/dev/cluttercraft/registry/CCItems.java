@@ -64,6 +64,8 @@ public final class CCItems {
 
 	// ---------------------------------------------------------------- tools and gadgets
 	public static final Item SIFTER = block(CCBlocks.SIFTER);
+	public static final Item SIFT_WATER_BUCKET = register("sift_water_bucket", p -> new net.minecraft.world.item.BucketItem(CCFluids.SIFT_WATER, p),
+		new Item.Properties().craftRemainder(net.minecraft.world.item.Items.BUCKET).stacksTo(1));
 	public static final Item REDSTONE_GUIDE = register("redstone_guide", RedstoneGuideItem::new, new Item.Properties().stacksTo(1));
 	public static final Item SKETCHBOOK = register("sketchbook", SketchbookItem::new, new Item.Properties().stacksTo(1).rarity(Rarity.UNCOMMON));
 

@@ -228,6 +228,9 @@ def gadget_models():
                                                           for f, r in HORIZONTAL.items()}})
     item_def("sifter", f"{NS}:block/sifter")
 
+    model("sift_water", {"textures": {"particle": "minecraft:block/water_still"}})
+    write(ASSETS / "blockstates/sift_water.json", {"variants": {"": {"model": f"{NS}:block/sift_water"}}})
+
     model("mixed_slab", {"textures": {"particle": "minecraft:block/smooth_stone"}})
     write(ASSETS / "blockstates/mixed_slab.json", {"variants": {"": {"model": f"{NS}:block/mixed_slab"}}})
 
@@ -250,7 +253,7 @@ def gadget_models():
 
 
 def item_models():
-    for name in ["cheese_slice", "splash_potion_of_milk", "milk_arrow", "redstone_guide", "sketchbook"]:
+    for name in ["cheese_slice", "splash_potion_of_milk", "milk_arrow", "redstone_guide", "sketchbook", "sift_water_bucket"]:
         flat_item(name)
     for tool in ["sword", "pickaxe", "axe", "shovel", "hoe"]:
         write(ASSETS / "models/item" / f"emerald_{tool}.json", {"parent": "minecraft:item/handheld", "textures": {"layer0": f"{NS}:item/emerald_{tool}"}})
@@ -297,6 +300,8 @@ LANG = {
     "block.cluttercraft.gunpowder_trail": ("Gunpowder Trail", "Rastro de Pólvora"),
     "block.cluttercraft.sifter": ("Sifter", "Peneira"),
     "block.cluttercraft.mixed_slab": ("Mixed Slab", "Laje Mista"),
+    "block.cluttercraft.sift_water": ("Sift Water", "Água do Sift"),
+    "item.cluttercraft.sift_water_bucket": ("Bucket of Sift Water", "Balde de Água do Sift"),
     "item.cluttercraft.redstone_guide": ("Redstone for Beginners", "Redstone para Iniciantes"),
     "item.cluttercraft.sketchbook": ("Sketchbook", "Caderno de Desenho"),
     "tooltip.cluttercraft.fused_with": ("Fused with %s", "Fundida com %s"),
@@ -474,6 +479,7 @@ def recipes():
     shaped("sifter", ["I#I", "IFI", "ICI"], {"I": "minecraft:iron_ingot", "#": "minecraft:iron_bars", "F": "minecraft:string",
                                              "C": "minecraft:copper_ingot"}, "sifter")
     shapeless("redstone_guide", ["minecraft:book", "minecraft:redstone"], "redstone_guide")
+    shapeless("sift_water_bucket", ["minecraft:water_bucket", "minecraft:flint", "minecraft:quartz", "minecraft:iron_nugget"], "sift_water_bucket")
     shapeless("sketchbook", ["minecraft:book", "minecraft:feather", "#minecraft:dyes"], "sketchbook")
     # anvil repair (the in-world way is sneak + use iron ingots on the anvil)
     write(DATA / NS / "recipe/chipped_anvil_from_damaged.json", {"type": "minecraft:crafting_shapeless", "category": "misc",
@@ -503,6 +509,16 @@ def tags():
         tag("item", "minecraft", plural, [ns(f"emerald_{tool}")])
     tag("item", "minecraft", "sulfur_cube_swallowable", ["minecraft:beacon"])
     tag("item", "minecraft", "arrows", [ns("milk_arrow")])
+    tag("fluid", "minecraft", "water", [ns("sift_water"), ns("flowing_sift_water")])
+    optional = lambda t: {"id": t, "required": False}
+    tag("item", NS, "sift_raw_materials", [optional("#c:ingots"), optional("#c:nuggets"), optional("#c:gems"), optional("#c:raw_materials"),
+                                            optional("#c:dusts"), "#minecraft:planks", "#minecraft:logs", "#minecraft:wool", "minecraft:stick",
+                                            "minecraft:string", "minecraft:leather", "minecraft:flint", "minecraft:paper", "minecraft:coal",
+                                            "minecraft:charcoal", "minecraft:quartz", "minecraft:amethyst_shard", "minecraft:netherite_scrap",
+                                            "minecraft:slime_ball", "minecraft:feather", "minecraft:clay_ball", "minecraft:sugar",
+                                            "minecraft:wheat", "minecraft:bone_meal", "minecraft:blaze_powder", "minecraft:prismarine_shard",
+                                            "minecraft:copper_ingot", "minecraft:iron_ingot", "minecraft:gold_ingot", "minecraft:netherite_ingot",
+                                            "minecraft:diamond", "minecraft:emerald", "minecraft:redstone", "minecraft:lapis_lazuli"])
     tag("item", NS, "sulfur_cube_archetype/disco", ["minecraft:beacon"])
 
     tag("block", "minecraft", "mineable/pickaxe", [ns("sifter")])
