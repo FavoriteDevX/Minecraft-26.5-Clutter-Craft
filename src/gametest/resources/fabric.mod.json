@@ -1,0 +1,19 @@
+{
+	"schemaVersion": 1,
+	"id": "cluttercraft-gametest",
+	"version": "1.0.0",
+	"name": "Clutter Craft automated tests",
+	"environment": "*",
+	"entrypoints": {
+		"fabric-gametest": [
+			"dev.cluttercraft.test.ClutterCraftGameTests"
+		],
+		"fabric-client-gametest": [
+			"dev.cluttercraft.test.ClutterCraftClientGameTest"
+		]
+	},
+	"depends": {
+		"cluttercraft": "*",
+		"fabric-gametest-api-v1": "*"
+	}
+}

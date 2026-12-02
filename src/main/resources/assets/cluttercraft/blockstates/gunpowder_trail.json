@@ -1,0 +1,98 @@
+{
+  "multipart": [
+    {
+      "when": {
+        "lit": "false"
+      },
+      "apply": {
+        "model": "cluttercraft:block/gunpowder_trail_dot"
+      }
+    },
+    {
+      "when": {
+        "lit": "false",
+        "north": "true"
+      },
+      "apply": {
+        "model": "cluttercraft:block/gunpowder_trail_side"
+      }
+    },
+    {
+      "when": {
+        "lit": "false",
+        "east": "true"
+      },
+      "apply": {
+        "model": "cluttercraft:block/gunpowder_trail_side",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "lit": "false",
+        "south": "true"
+      },
+      "apply": {
+        "model": "cluttercraft:block/gunpowder_trail_side",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "lit": "false",
+        "west": "true"
+      },
+      "apply": {
+        "model": "cluttercraft:block/gunpowder_trail_side",
+        "y": 270
+      }
+    },
+    {
+      "when": {
+        "lit": "true"
+      },
+      "apply": {
+        "model": "cluttercraft:block/gunpowder_trail_dot_lit"
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "north": "true"
+      },
+      "apply": {
+        "model": "cluttercraft:block/gunpowder_trail_side_lit"
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "east": "true"
+      },
+      "apply": {
+        "model": "cluttercraft:block/gunpowder_trail_side_lit",
+        "y": 90
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "south": "true"
+      },
+      "apply": {
+        "model": "cluttercraft:block/gunpowder_trail_side_lit",
+        "y": 180
+      }
+    },
+    {
+      "when": {
+        "lit": "true",
+        "west": "true"
+      },
+      "apply": {
+        "model": "cluttercraft:block/gunpowder_trail_side_lit",
+        "y": 270
+      }
+    }
+  ]
+}

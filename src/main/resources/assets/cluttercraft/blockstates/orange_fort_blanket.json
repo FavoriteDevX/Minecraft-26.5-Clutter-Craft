@@ -1,0 +1,28 @@
+{
+  "variants": {
+    "span=0": {
+      "model": "cluttercraft:block/orange_fort_blanket"
+    },
+    "span=1": {
+      "model": "cluttercraft:block/orange_fort_blanket"
+    },
+    "span=2": {
+      "model": "cluttercraft:block/orange_fort_blanket"
+    },
+    "span=3": {
+      "model": "cluttercraft:block/orange_fort_blanket"
+    },
+    "span=4": {
+      "model": "cluttercraft:block/orange_fort_blanket"
+    },
+    "span=5": {
+      "model": "cluttercraft:block/orange_fort_blanket"
+    },
+    "span=6": {
+      "model": "cluttercraft:block/orange_fort_blanket"
+    },
+    "span=7": {
+      "model": "cluttercraft:block/orange_fort_blanket"
+    }
+  }
+}

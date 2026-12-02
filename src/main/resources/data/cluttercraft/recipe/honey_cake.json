@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "MXM",
+    "SES",
+    "WWW"
+  ],
+  "key": {
+    "M": "minecraft:milk_bucket",
+    "X": "minecraft:honey_bottle",
+    "S": "minecraft:sugar",
+    "E": "#minecraft:eggs",
+    "W": "minecraft:wheat"
+  },
+  "result": {
+    "id": "cluttercraft:honey_cake"
+  }
+}

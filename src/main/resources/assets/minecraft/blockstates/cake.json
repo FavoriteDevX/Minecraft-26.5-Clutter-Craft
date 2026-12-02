@@ -1,0 +1,46 @@
+{
+  "variants": {
+    "bites=0,tall=false": {
+      "model": "minecraft:block/cake"
+    },
+    "bites=0,tall=true": {
+      "model": "cluttercraft:block/cake_tall_0"
+    },
+    "bites=1,tall=false": {
+      "model": "minecraft:block/cake_slice1"
+    },
+    "bites=1,tall=true": {
+      "model": "cluttercraft:block/cake_tall_1"
+    },
+    "bites=2,tall=false": {
+      "model": "minecraft:block/cake_slice2"
+    },
+    "bites=2,tall=true": {
+      "model": "cluttercraft:block/cake_tall_2"
+    },
+    "bites=3,tall=false": {
+      "model": "minecraft:block/cake_slice3"
+    },
+    "bites=3,tall=true": {
+      "model": "cluttercraft:block/cake_tall_3"
+    },
+    "bites=4,tall=false": {
+      "model": "minecraft:block/cake_slice4"
+    },
+    "bites=4,tall=true": {
+      "model": "cluttercraft:block/cake_tall_4"
+    },
+    "bites=5,tall=false": {
+      "model": "minecraft:block/cake_slice5"
+    },
+    "bites=5,tall=true": {
+      "model": "cluttercraft:block/cake_tall_5"
+    },
+    "bites=6,tall=false": {
+      "model": "minecraft:block/cake_slice6"
+    },
+    "bites=6,tall=true": {
+      "model": "cluttercraft:block/cake_tall_6"
+    }
+  }
+}

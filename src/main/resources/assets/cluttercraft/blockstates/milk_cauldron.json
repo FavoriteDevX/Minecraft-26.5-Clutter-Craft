@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "curdle=0": {
+      "model": "cluttercraft:block/milk_cauldron_0"
+    },
+    "curdle=1": {
+      "model": "cluttercraft:block/milk_cauldron_1"
+    },
+    "curdle=2": {
+      "model": "cluttercraft:block/milk_cauldron_2"
+    },
+    "curdle=3": {
+      "model": "cluttercraft:block/milk_cauldron_3"
+    }
+  }
+}

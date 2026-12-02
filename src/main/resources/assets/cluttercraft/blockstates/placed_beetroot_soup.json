@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "filled=true": {
+      "model": "cluttercraft:block/placed_beetroot_soup"
+    },
+    "filled=false": {
+      "model": "cluttercraft:block/placed_bowl_empty"
+    }
+  }
+}

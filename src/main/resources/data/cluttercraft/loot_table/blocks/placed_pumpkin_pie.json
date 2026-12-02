@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "cluttercraft:blocks/placed_pumpkin_pie",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "minecraft:pumpkin_pie"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "cluttercraft:placed_pumpkin_pie",
+          "properties": {
+            "slices_eaten": "0"
+          }
+        }
+      ]
+    }
+  ]
+}

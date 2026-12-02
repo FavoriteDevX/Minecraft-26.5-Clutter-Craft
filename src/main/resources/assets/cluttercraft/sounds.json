@@ -1,0 +1,42 @@
+{
+  "block.crying_obsidian.sob": {
+    "subtitle": "subtitles.cluttercraft.crying_obsidian.sob",
+    "sounds": [
+      {
+        "name": "minecraft:mob/ghast/moan1",
+        "pitch": 1.9,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/ghast/moan2",
+        "pitch": 1.9,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/ghast/moan3",
+        "pitch": 1.9,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/ghast/moan4",
+        "pitch": 1.9,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/ghast/moan5",
+        "pitch": 1.9,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/ghast/moan6",
+        "pitch": 1.9,
+        "volume": 0.5
+      },
+      {
+        "name": "minecraft:mob/ghast/moan7",
+        "pitch": 1.9,
+        "volume": 0.5
+      }
+    ]
+  }
+}

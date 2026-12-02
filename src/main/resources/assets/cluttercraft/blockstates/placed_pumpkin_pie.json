@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "slices_eaten=0": {
+      "model": "cluttercraft:block/placed_pumpkin_pie_0"
+    },
+    "slices_eaten=1": {
+      "model": "cluttercraft:block/placed_pumpkin_pie_1"
+    },
+    "slices_eaten=2": {
+      "model": "cluttercraft:block/placed_pumpkin_pie_2"
+    },
+    "slices_eaten=3": {
+      "model": "cluttercraft:block/placed_pumpkin_pie_3"
+    }
+  }
+}

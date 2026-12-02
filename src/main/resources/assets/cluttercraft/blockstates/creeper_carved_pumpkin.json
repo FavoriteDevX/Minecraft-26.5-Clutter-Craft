@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "cluttercraft:block/creeper_carved_pumpkin"
+    },
+    "facing=east": {
+      "model": "cluttercraft:block/creeper_carved_pumpkin",
+      "y": 90
+    },
+    "facing=south": {
+      "model": "cluttercraft:block/creeper_carved_pumpkin",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "cluttercraft:block/creeper_carved_pumpkin",
+      "y": 270
+    }
+  }
+}

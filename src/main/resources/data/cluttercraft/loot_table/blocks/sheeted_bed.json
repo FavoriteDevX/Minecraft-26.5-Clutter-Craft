@@ -1,0 +1,236 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "cluttercraft:blocks/sheeted_bed",
+  "pools": [
+    {
+      "rolls": 1,
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "cluttercraft:sheeted_bed",
+          "properties": {
+            "part": "head"
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:white_bed",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "cluttercraft:sheeted_bed",
+                  "properties": {
+                    "color": "white"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:orange_bed",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "cluttercraft:sheeted_bed",
+                  "properties": {
+                    "color": "orange"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:magenta_bed",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "cluttercraft:sheeted_bed",
+                  "properties": {
+                    "color": "magenta"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:light_blue_bed",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "cluttercraft:sheeted_bed",
+                  "properties": {
+                    "color": "light_blue"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:yellow_bed",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "cluttercraft:sheeted_bed",
+                  "properties": {
+                    "color": "yellow"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:lime_bed",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "cluttercraft:sheeted_bed",
+                  "properties": {
+                    "color": "lime"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:pink_bed",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "cluttercraft:sheeted_bed",
+                  "properties": {
+                    "color": "pink"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:gray_bed",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "cluttercraft:sheeted_bed",
+                  "properties": {
+                    "color": "gray"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:light_gray_bed",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "cluttercraft:sheeted_bed",
+                  "properties": {
+                    "color": "light_gray"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:cyan_bed",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "cluttercraft:sheeted_bed",
+                  "properties": {
+                    "color": "cyan"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:purple_bed",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "cluttercraft:sheeted_bed",
+                  "properties": {
+                    "color": "purple"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:blue_bed",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "cluttercraft:sheeted_bed",
+                  "properties": {
+                    "color": "blue"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:brown_bed",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "cluttercraft:sheeted_bed",
+                  "properties": {
+                    "color": "brown"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:green_bed",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "cluttercraft:sheeted_bed",
+                  "properties": {
+                    "color": "green"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:red_bed",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "cluttercraft:sheeted_bed",
+                  "properties": {
+                    "color": "red"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:black_bed",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "cluttercraft:sheeted_bed",
+                  "properties": {
+                    "color": "black"
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

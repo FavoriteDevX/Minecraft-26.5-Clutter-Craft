@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    "SCS"
+  ],
+  "key": {
+    "S": "minecraft:string",
+    "C": "minecraft:green_carpet"
+  },
+  "result": {
+    "id": "cluttercraft:green_fort_blanket",
+    "count": 2
+  }
+}

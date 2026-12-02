@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "cluttercraft:blocks/pink_sleeping_bag",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "cluttercraft:pink_sleeping_bag"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "cluttercraft:pink_sleeping_bag",
+          "properties": {
+            "part": "head"
+          }
+        }
+      ]
+    }
+  ]
+}

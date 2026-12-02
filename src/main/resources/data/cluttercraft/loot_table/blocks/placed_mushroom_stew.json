@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "cluttercraft:blocks/placed_mushroom_stew",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:mushroom_stew",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "cluttercraft:placed_mushroom_stew",
+                  "properties": {
+                    "filled": "true"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:bowl"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

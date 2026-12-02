@@ -1,0 +1,11 @@
+{
+	"required": true,
+	"package": "dev.cluttercraft.client.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"AbstractMinecartRendererMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	}
+}

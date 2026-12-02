@@ -1,0 +1,29 @@
+{
+	"schemaVersion": 1,
+	"id": "cluttercraft",
+	"version": "${version}",
+	"name": "Minecraft: Clutter Craft",
+	"description": "Update 26.5, Clutter Craft: new recipes, new items and new uses for the things already lying around the world.",
+	"authors": ["Clutter Craft contributors"],
+	"contact": {
+		"sources": "https://github.com/FavoriteDevX/Minecraft-26.5-Clutter-Craft",
+		"issues": "https://github.com/FavoriteDevX/Minecraft-26.5-Clutter-Craft/issues"
+	},
+	"license": "MIT",
+	"icon": "assets/cluttercraft/icon.png",
+	"environment": "*",
+	"entrypoints": {
+		"main": ["dev.cluttercraft.ClutterCraft"],
+		"client": ["dev.cluttercraft.client.ClutterCraftClient"]
+	},
+	"mixins": [
+		"cluttercraft.mixins.json",
+		{"config": "cluttercraft.client.mixins.json", "environment": "client"}
+	],
+	"depends": {
+		"fabricloader": ">=0.20.1",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	}
+}

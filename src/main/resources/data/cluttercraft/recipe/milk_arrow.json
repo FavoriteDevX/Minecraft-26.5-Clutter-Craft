@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "AAA",
+    "AMA",
+    "AAA"
+  ],
+  "key": {
+    "A": "minecraft:arrow",
+    "M": "minecraft:milk_bucket"
+  },
+  "result": {
+    "id": "cluttercraft:milk_arrow",
+    "count": 8
+  }
+}

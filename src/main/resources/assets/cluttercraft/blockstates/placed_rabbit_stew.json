@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "filled=true": {
+      "model": "cluttercraft:block/placed_rabbit_stew"
+    },
+    "filled=false": {
+      "model": "cluttercraft:block/placed_bowl_empty"
+    }
+  }
+}

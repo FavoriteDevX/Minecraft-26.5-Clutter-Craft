@@ -1,0 +1,64 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Generated JSON resources are up to date
+        run: |
+          python3 tools/generate_data.py
+          git diff --exit-code -- src/main/resources
+
+      - name: Build the jar
+        run: ./gradlew build --no-daemon
+
+      - name: GameTests (real Minecraft server)
+        run: ./gradlew runGameTest --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: clutter-craft
+          path: build/libs/*.jar
+
+  client:
+    # Opens the real Minecraft client on a virtual screen (software Vulkan) and saves the screenshots.
+    runs-on: ubuntu-24.04
+    timeout-minutes: 50
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 25
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Virtual screen and software Vulkan
+        run: sudo apt-get update && sudo apt-get install -y xvfb mesa-vulkan-drivers
+
+      - name: Client test (real game)
+        env:
+          VK_ICD_FILENAMES: /usr/share/vulkan/icd.d/lvp_icd.json
+        run: xvfb-run -a -s "-screen 0 1280x720x24" ./gradlew runClientGameTest --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: gameplay-screenshots
+          path: build/run/clientGameTest/build/clutter-craft-screenshots/

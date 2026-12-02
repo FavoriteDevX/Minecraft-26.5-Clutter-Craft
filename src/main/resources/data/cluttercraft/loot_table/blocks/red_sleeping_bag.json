@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "cluttercraft:blocks/red_sleeping_bag",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "cluttercraft:red_sleeping_bag"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:survives_explosion"
+        },
+        {
+          "condition": "minecraft:block_state_property",
+          "block": "cluttercraft:red_sleeping_bag",
+          "properties": {
+            "part": "head"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,964 @@
+{
+  "variants": {
+    "color=white,facing=north,occupied=false,part=foot": {
+      "model": "minecraft:block/white_bed_foot"
+    },
+    "color=white,facing=north,occupied=true,part=foot": {
+      "model": "minecraft:block/white_bed_foot"
+    },
+    "color=white,facing=north,occupied=false,part=head": {
+      "model": "minecraft:block/white_bed_head"
+    },
+    "color=white,facing=north,occupied=true,part=head": {
+      "model": "minecraft:block/white_bed_head"
+    },
+    "color=white,facing=east,occupied=false,part=foot": {
+      "model": "minecraft:block/white_bed_foot",
+      "y": 90
+    },
+    "color=white,facing=east,occupied=true,part=foot": {
+      "model": "minecraft:block/white_bed_foot",
+      "y": 90
+    },
+    "color=white,facing=east,occupied=false,part=head": {
+      "model": "minecraft:block/white_bed_head",
+      "y": 90
+    },
+    "color=white,facing=east,occupied=true,part=head": {
+      "model": "minecraft:block/white_bed_head",
+      "y": 90
+    },
+    "color=white,facing=south,occupied=false,part=foot": {
+      "model": "minecraft:block/white_bed_foot",
+      "y": 180
+    },
+    "color=white,facing=south,occupied=true,part=foot": {
+      "model": "minecraft:block/white_bed_foot",
+      "y": 180
+    },
+    "color=white,facing=south,occupied=false,part=head": {
+      "model": "minecraft:block/white_bed_head",
+      "y": 180
+    },
+    "color=white,facing=south,occupied=true,part=head": {
+      "model": "minecraft:block/white_bed_head",
+      "y": 180
+    },
+    "color=white,facing=west,occupied=false,part=foot": {
+      "model": "minecraft:block/white_bed_foot",
+      "y": 270
+    },
+    "color=white,facing=west,occupied=true,part=foot": {
+      "model": "minecraft:block/white_bed_foot",
+      "y": 270
+    },
+    "color=white,facing=west,occupied=false,part=head": {
+      "model": "minecraft:block/white_bed_head",
+      "y": 270
+    },
+    "color=white,facing=west,occupied=true,part=head": {
+      "model": "minecraft:block/white_bed_head",
+      "y": 270
+    },
+    "color=orange,facing=north,occupied=false,part=foot": {
+      "model": "minecraft:block/orange_bed_foot"
+    },
+    "color=orange,facing=north,occupied=true,part=foot": {
+      "model": "minecraft:block/orange_bed_foot"
+    },
+    "color=orange,facing=north,occupied=false,part=head": {
+      "model": "minecraft:block/orange_bed_head"
+    },
+    "color=orange,facing=north,occupied=true,part=head": {
+      "model": "minecraft:block/orange_bed_head"
+    },
+    "color=orange,facing=east,occupied=false,part=foot": {
+      "model": "minecraft:block/orange_bed_foot",
+      "y": 90
+    },
+    "color=orange,facing=east,occupied=true,part=foot": {
+      "model": "minecraft:block/orange_bed_foot",
+      "y": 90
+    },
+    "color=orange,facing=east,occupied=false,part=head": {
+      "model": "minecraft:block/orange_bed_head",
+      "y": 90
+    },
+    "color=orange,facing=east,occupied=true,part=head": {
+      "model": "minecraft:block/orange_bed_head",
+      "y": 90
+    },
+    "color=orange,facing=south,occupied=false,part=foot": {
+      "model": "minecraft:block/orange_bed_foot",
+      "y": 180
+    },
+    "color=orange,facing=south,occupied=true,part=foot": {
+      "model": "minecraft:block/orange_bed_foot",
+      "y": 180
+    },
+    "color=orange,facing=south,occupied=false,part=head": {
+      "model": "minecraft:block/orange_bed_head",
+      "y": 180
+    },
+    "color=orange,facing=south,occupied=true,part=head": {
+      "model": "minecraft:block/orange_bed_head",
+      "y": 180
+    },
+    "color=orange,facing=west,occupied=false,part=foot": {
+      "model": "minecraft:block/orange_bed_foot",
+      "y": 270
+    },
+    "color=orange,facing=west,occupied=true,part=foot": {
+      "model": "minecraft:block/orange_bed_foot",
+      "y": 270
+    },
+    "color=orange,facing=west,occupied=false,part=head": {
+      "model": "minecraft:block/orange_bed_head",
+      "y": 270
+    },
+    "color=orange,facing=west,occupied=true,part=head": {
+      "model": "minecraft:block/orange_bed_head",
+      "y": 270
+    },
+    "color=magenta,facing=north,occupied=false,part=foot": {
+      "model": "minecraft:block/magenta_bed_foot"
+    },
+    "color=magenta,facing=north,occupied=true,part=foot": {
+      "model": "minecraft:block/magenta_bed_foot"
+    },
+    "color=magenta,facing=north,occupied=false,part=head": {
+      "model": "minecraft:block/magenta_bed_head"
+    },
+    "color=magenta,facing=north,occupied=true,part=head": {
+      "model": "minecraft:block/magenta_bed_head"
+    },
+    "color=magenta,facing=east,occupied=false,part=foot": {
+      "model": "minecraft:block/magenta_bed_foot",
+      "y": 90
+    },
+    "color=magenta,facing=east,occupied=true,part=foot": {
+      "model": "minecraft:block/magenta_bed_foot",
+      "y": 90
+    },
+    "color=magenta,facing=east,occupied=false,part=head": {
+      "model": "minecraft:block/magenta_bed_head",
+      "y": 90
+    },
+    "color=magenta,facing=east,occupied=true,part=head": {
+      "model": "minecraft:block/magenta_bed_head",
+      "y": 90
+    },
+    "color=magenta,facing=south,occupied=false,part=foot": {
+      "model": "minecraft:block/magenta_bed_foot",
+      "y": 180
+    },
+    "color=magenta,facing=south,occupied=true,part=foot": {
+      "model": "minecraft:block/magenta_bed_foot",
+      "y": 180
+    },
+    "color=magenta,facing=south,occupied=false,part=head": {
+      "model": "minecraft:block/magenta_bed_head",
+      "y": 180
+    },
+    "color=magenta,facing=south,occupied=true,part=head": {
+      "model": "minecraft:block/magenta_bed_head",
+      "y": 180
+    },
+    "color=magenta,facing=west,occupied=false,part=foot": {
+      "model": "minecraft:block/magenta_bed_foot",
+      "y": 270
+    },
+    "color=magenta,facing=west,occupied=true,part=foot": {
+      "model": "minecraft:block/magenta_bed_foot",
+      "y": 270
+    },
+    "color=magenta,facing=west,occupied=false,part=head": {
+      "model": "minecraft:block/magenta_bed_head",
+      "y": 270
+    },
+    "color=magenta,facing=west,occupied=true,part=head": {
+      "model": "minecraft:block/magenta_bed_head",
+      "y": 270
+    },
+    "color=light_blue,facing=north,occupied=false,part=foot": {
+      "model": "minecraft:block/light_blue_bed_foot"
+    },
+    "color=light_blue,facing=north,occupied=true,part=foot": {
+      "model": "minecraft:block/light_blue_bed_foot"
+    },
+    "color=light_blue,facing=north,occupied=false,part=head": {
+      "model": "minecraft:block/light_blue_bed_head"
+    },
+    "color=light_blue,facing=north,occupied=true,part=head": {
+      "model": "minecraft:block/light_blue_bed_head"
+    },
+    "color=light_blue,facing=east,occupied=false,part=foot": {
+      "model": "minecraft:block/light_blue_bed_foot",
+      "y": 90
+    },
+    "color=light_blue,facing=east,occupied=true,part=foot": {
+      "model": "minecraft:block/light_blue_bed_foot",
+      "y": 90
+    },
+    "color=light_blue,facing=east,occupied=false,part=head": {
+      "model": "minecraft:block/light_blue_bed_head",
+      "y": 90
+    },
+    "color=light_blue,facing=east,occupied=true,part=head": {
+      "model": "minecraft:block/light_blue_bed_head",
+      "y": 90
+    },
+    "color=light_blue,facing=south,occupied=false,part=foot": {
+      "model": "minecraft:block/light_blue_bed_foot",
+      "y": 180
+    },
+    "color=light_blue,facing=south,occupied=true,part=foot": {
+      "model": "minecraft:block/light_blue_bed_foot",
+      "y": 180
+    },
+    "color=light_blue,facing=south,occupied=false,part=head": {
+      "model": "minecraft:block/light_blue_bed_head",
+      "y": 180
+    },
+    "color=light_blue,facing=south,occupied=true,part=head": {
+      "model": "minecraft:block/light_blue_bed_head",
+      "y": 180
+    },
+    "color=light_blue,facing=west,occupied=false,part=foot": {
+      "model": "minecraft:block/light_blue_bed_foot",
+      "y": 270
+    },
+    "color=light_blue,facing=west,occupied=true,part=foot": {
+      "model": "minecraft:block/light_blue_bed_foot",
+      "y": 270
+    },
+    "color=light_blue,facing=west,occupied=false,part=head": {
+      "model": "minecraft:block/light_blue_bed_head",
+      "y": 270
+    },
+    "color=light_blue,facing=west,occupied=true,part=head": {
+      "model": "minecraft:block/light_blue_bed_head",
+      "y": 270
+    },
+    "color=yellow,facing=north,occupied=false,part=foot": {
+      "model": "minecraft:block/yellow_bed_foot"
+    },
+    "color=yellow,facing=north,occupied=true,part=foot": {
+      "model": "minecraft:block/yellow_bed_foot"
+    },
+    "color=yellow,facing=north,occupied=false,part=head": {
+      "model": "minecraft:block/yellow_bed_head"
+    },
+    "color=yellow,facing=north,occupied=true,part=head": {
+      "model": "minecraft:block/yellow_bed_head"
+    },
+    "color=yellow,facing=east,occupied=false,part=foot": {
+      "model": "minecraft:block/yellow_bed_foot",
+      "y": 90
+    },
+    "color=yellow,facing=east,occupied=true,part=foot": {
+      "model": "minecraft:block/yellow_bed_foot",
+      "y": 90
+    },
+    "color=yellow,facing=east,occupied=false,part=head": {
+      "model": "minecraft:block/yellow_bed_head",
+      "y": 90
+    },
+    "color=yellow,facing=east,occupied=true,part=head": {
+      "model": "minecraft:block/yellow_bed_head",
+      "y": 90
+    },
+    "color=yellow,facing=south,occupied=false,part=foot": {
+      "model": "minecraft:block/yellow_bed_foot",
+      "y": 180
+    },
+    "color=yellow,facing=south,occupied=true,part=foot": {
+      "model": "minecraft:block/yellow_bed_foot",
+      "y": 180
+    },
+    "color=yellow,facing=south,occupied=false,part=head": {
+      "model": "minecraft:block/yellow_bed_head",
+      "y": 180
+    },
+    "color=yellow,facing=south,occupied=true,part=head": {
+      "model": "minecraft:block/yellow_bed_head",
+      "y": 180
+    },
+    "color=yellow,facing=west,occupied=false,part=foot": {
+      "model": "minecraft:block/yellow_bed_foot",
+      "y": 270
+    },
+    "color=yellow,facing=west,occupied=true,part=foot": {
+      "model": "minecraft:block/yellow_bed_foot",
+      "y": 270
+    },
+    "color=yellow,facing=west,occupied=false,part=head": {
+      "model": "minecraft:block/yellow_bed_head",
+      "y": 270
+    },
+    "color=yellow,facing=west,occupied=true,part=head": {
+      "model": "minecraft:block/yellow_bed_head",
+      "y": 270
+    },
+    "color=lime,facing=north,occupied=false,part=foot": {
+      "model": "minecraft:block/lime_bed_foot"
+    },
+    "color=lime,facing=north,occupied=true,part=foot": {
+      "model": "minecraft:block/lime_bed_foot"
+    },
+    "color=lime,facing=north,occupied=false,part=head": {
+      "model": "minecraft:block/lime_bed_head"
+    },
+    "color=lime,facing=north,occupied=true,part=head": {
+      "model": "minecraft:block/lime_bed_head"
+    },
+    "color=lime,facing=east,occupied=false,part=foot": {
+      "model": "minecraft:block/lime_bed_foot",
+      "y": 90
+    },
+    "color=lime,facing=east,occupied=true,part=foot": {
+      "model": "minecraft:block/lime_bed_foot",
+      "y": 90
+    },
+    "color=lime,facing=east,occupied=false,part=head": {
+      "model": "minecraft:block/lime_bed_head",
+      "y": 90
+    },
+    "color=lime,facing=east,occupied=true,part=head": {
+      "model": "minecraft:block/lime_bed_head",
+      "y": 90
+    },
+    "color=lime,facing=south,occupied=false,part=foot": {
+      "model": "minecraft:block/lime_bed_foot",
+      "y": 180
+    },
+    "color=lime,facing=south,occupied=true,part=foot": {
+      "model": "minecraft:block/lime_bed_foot",
+      "y": 180
+    },
+    "color=lime,facing=south,occupied=false,part=head": {
+      "model": "minecraft:block/lime_bed_head",
+      "y": 180
+    },
+    "color=lime,facing=south,occupied=true,part=head": {
+      "model": "minecraft:block/lime_bed_head",
+      "y": 180
+    },
+    "color=lime,facing=west,occupied=false,part=foot": {
+      "model": "minecraft:block/lime_bed_foot",
+      "y": 270
+    },
+    "color=lime,facing=west,occupied=true,part=foot": {
+      "model": "minecraft:block/lime_bed_foot",
+      "y": 270
+    },
+    "color=lime,facing=west,occupied=false,part=head": {
+      "model": "minecraft:block/lime_bed_head",
+      "y": 270
+    },
+    "color=lime,facing=west,occupied=true,part=head": {
+      "model": "minecraft:block/lime_bed_head",
+      "y": 270
+    },
+    "color=pink,facing=north,occupied=false,part=foot": {
+      "model": "minecraft:block/pink_bed_foot"
+    },
+    "color=pink,facing=north,occupied=true,part=foot": {
+      "model": "minecraft:block/pink_bed_foot"
+    },
+    "color=pink,facing=north,occupied=false,part=head": {
+      "model": "minecraft:block/pink_bed_head"
+    },
+    "color=pink,facing=north,occupied=true,part=head": {
+      "model": "minecraft:block/pink_bed_head"
+    },
+    "color=pink,facing=east,occupied=false,part=foot": {
+      "model": "minecraft:block/pink_bed_foot",
+      "y": 90
+    },
+    "color=pink,facing=east,occupied=true,part=foot": {
+      "model": "minecraft:block/pink_bed_foot",
+      "y": 90
+    },
+    "color=pink,facing=east,occupied=false,part=head": {
+      "model": "minecraft:block/pink_bed_head",
+      "y": 90
+    },
+    "color=pink,facing=east,occupied=true,part=head": {
+      "model": "minecraft:block/pink_bed_head",
+      "y": 90
+    },
+    "color=pink,facing=south,occupied=false,part=foot": {
+      "model": "minecraft:block/pink_bed_foot",
+      "y": 180
+    },
+    "color=pink,facing=south,occupied=true,part=foot": {
+      "model": "minecraft:block/pink_bed_foot",
+      "y": 180
+    },
+    "color=pink,facing=south,occupied=false,part=head": {
+      "model": "minecraft:block/pink_bed_head",
+      "y": 180
+    },
+    "color=pink,facing=south,occupied=true,part=head": {
+      "model": "minecraft:block/pink_bed_head",
+      "y": 180
+    },
+    "color=pink,facing=west,occupied=false,part=foot": {
+      "model": "minecraft:block/pink_bed_foot",
+      "y": 270
+    },
+    "color=pink,facing=west,occupied=true,part=foot": {
+      "model": "minecraft:block/pink_bed_foot",
+      "y": 270
+    },
+    "color=pink,facing=west,occupied=false,part=head": {
+      "model": "minecraft:block/pink_bed_head",
+      "y": 270
+    },
+    "color=pink,facing=west,occupied=true,part=head": {
+      "model": "minecraft:block/pink_bed_head",
+      "y": 270
+    },
+    "color=gray,facing=north,occupied=false,part=foot": {
+      "model": "minecraft:block/gray_bed_foot"
+    },
+    "color=gray,facing=north,occupied=true,part=foot": {
+      "model": "minecraft:block/gray_bed_foot"
+    },
+    "color=gray,facing=north,occupied=false,part=head": {
+      "model": "minecraft:block/gray_bed_head"
+    },
+    "color=gray,facing=north,occupied=true,part=head": {
+      "model": "minecraft:block/gray_bed_head"
+    },
+    "color=gray,facing=east,occupied=false,part=foot": {
+      "model": "minecraft:block/gray_bed_foot",
+      "y": 90
+    },
+    "color=gray,facing=east,occupied=true,part=foot": {
+      "model": "minecraft:block/gray_bed_foot",
+      "y": 90
+    },
+    "color=gray,facing=east,occupied=false,part=head": {
+      "model": "minecraft:block/gray_bed_head",
+      "y": 90
+    },
+    "color=gray,facing=east,occupied=true,part=head": {
+      "model": "minecraft:block/gray_bed_head",
+      "y": 90
+    },
+    "color=gray,facing=south,occupied=false,part=foot": {
+      "model": "minecraft:block/gray_bed_foot",
+      "y": 180
+    },
+    "color=gray,facing=south,occupied=true,part=foot": {
+      "model": "minecraft:block/gray_bed_foot",
+      "y": 180
+    },
+    "color=gray,facing=south,occupied=false,part=head": {
+      "model": "minecraft:block/gray_bed_head",
+      "y": 180
+    },
+    "color=gray,facing=south,occupied=true,part=head": {
+      "model": "minecraft:block/gray_bed_head",
+      "y": 180
+    },
+    "color=gray,facing=west,occupied=false,part=foot": {
+      "model": "minecraft:block/gray_bed_foot",
+      "y": 270
+    },
+    "color=gray,facing=west,occupied=true,part=foot": {
+      "model": "minecraft:block/gray_bed_foot",
+      "y": 270
+    },
+    "color=gray,facing=west,occupied=false,part=head": {
+      "model": "minecraft:block/gray_bed_head",
+      "y": 270
+    },
+    "color=gray,facing=west,occupied=true,part=head": {
+      "model": "minecraft:block/gray_bed_head",
+      "y": 270
+    },
+    "color=light_gray,facing=north,occupied=false,part=foot": {
+      "model": "minecraft:block/light_gray_bed_foot"
+    },
+    "color=light_gray,facing=north,occupied=true,part=foot": {
+      "model": "minecraft:block/light_gray_bed_foot"
+    },
+    "color=light_gray,facing=north,occupied=false,part=head": {
+      "model": "minecraft:block/light_gray_bed_head"
+    },
+    "color=light_gray,facing=north,occupied=true,part=head": {
+      "model": "minecraft:block/light_gray_bed_head"
+    },
+    "color=light_gray,facing=east,occupied=false,part=foot": {
+      "model": "minecraft:block/light_gray_bed_foot",
+      "y": 90
+    },
+    "color=light_gray,facing=east,occupied=true,part=foot": {
+      "model": "minecraft:block/light_gray_bed_foot",
+      "y": 90
+    },
+    "color=light_gray,facing=east,occupied=false,part=head": {
+      "model": "minecraft:block/light_gray_bed_head",
+      "y": 90
+    },
+    "color=light_gray,facing=east,occupied=true,part=head": {
+      "model": "minecraft:block/light_gray_bed_head",
+      "y": 90
+    },
+    "color=light_gray,facing=south,occupied=false,part=foot": {
+      "model": "minecraft:block/light_gray_bed_foot",
+      "y": 180
+    },
+    "color=light_gray,facing=south,occupied=true,part=foot": {
+      "model": "minecraft:block/light_gray_bed_foot",
+      "y": 180
+    },
+    "color=light_gray,facing=south,occupied=false,part=head": {
+      "model": "minecraft:block/light_gray_bed_head",
+      "y": 180
+    },
+    "color=light_gray,facing=south,occupied=true,part=head": {
+      "model": "minecraft:block/light_gray_bed_head",
+      "y": 180
+    },
+    "color=light_gray,facing=west,occupied=false,part=foot": {
+      "model": "minecraft:block/light_gray_bed_foot",
+      "y": 270
+    },
+    "color=light_gray,facing=west,occupied=true,part=foot": {
+      "model": "minecraft:block/light_gray_bed_foot",
+      "y": 270
+    },
+    "color=light_gray,facing=west,occupied=false,part=head": {
+      "model": "minecraft:block/light_gray_bed_head",
+      "y": 270
+    },
+    "color=light_gray,facing=west,occupied=true,part=head": {
+      "model": "minecraft:block/light_gray_bed_head",
+      "y": 270
+    },
+    "color=cyan,facing=north,occupied=false,part=foot": {
+      "model": "minecraft:block/cyan_bed_foot"
+    },
+    "color=cyan,facing=north,occupied=true,part=foot": {
+      "model": "minecraft:block/cyan_bed_foot"
+    },
+    "color=cyan,facing=north,occupied=false,part=head": {
+      "model": "minecraft:block/cyan_bed_head"
+    },
+    "color=cyan,facing=north,occupied=true,part=head": {
+      "model": "minecraft:block/cyan_bed_head"
+    },
+    "color=cyan,facing=east,occupied=false,part=foot": {
+      "model": "minecraft:block/cyan_bed_foot",
+      "y": 90
+    },
+    "color=cyan,facing=east,occupied=true,part=foot": {
+      "model": "minecraft:block/cyan_bed_foot",
+      "y": 90
+    },
+    "color=cyan,facing=east,occupied=false,part=head": {
+      "model": "minecraft:block/cyan_bed_head",
+      "y": 90
+    },
+    "color=cyan,facing=east,occupied=true,part=head": {
+      "model": "minecraft:block/cyan_bed_head",
+      "y": 90
+    },
+    "color=cyan,facing=south,occupied=false,part=foot": {
+      "model": "minecraft:block/cyan_bed_foot",
+      "y": 180
+    },
+    "color=cyan,facing=south,occupied=true,part=foot": {
+      "model": "minecraft:block/cyan_bed_foot",
+      "y": 180
+    },
+    "color=cyan,facing=south,occupied=false,part=head": {
+      "model": "minecraft:block/cyan_bed_head",
+      "y": 180
+    },
+    "color=cyan,facing=south,occupied=true,part=head": {
+      "model": "minecraft:block/cyan_bed_head",
+      "y": 180
+    },
+    "color=cyan,facing=west,occupied=false,part=foot": {
+      "model": "minecraft:block/cyan_bed_foot",
+      "y": 270
+    },
+    "color=cyan,facing=west,occupied=true,part=foot": {
+      "model": "minecraft:block/cyan_bed_foot",
+      "y": 270
+    },
+    "color=cyan,facing=west,occupied=false,part=head": {
+      "model": "minecraft:block/cyan_bed_head",
+      "y": 270
+    },
+    "color=cyan,facing=west,occupied=true,part=head": {
+      "model": "minecraft:block/cyan_bed_head",
+      "y": 270
+    },
+    "color=purple,facing=north,occupied=false,part=foot": {
+      "model": "minecraft:block/purple_bed_foot"
+    },
+    "color=purple,facing=north,occupied=true,part=foot": {
+      "model": "minecraft:block/purple_bed_foot"
+    },
+    "color=purple,facing=north,occupied=false,part=head": {
+      "model": "minecraft:block/purple_bed_head"
+    },
+    "color=purple,facing=north,occupied=true,part=head": {
+      "model": "minecraft:block/purple_bed_head"
+    },
+    "color=purple,facing=east,occupied=false,part=foot": {
+      "model": "minecraft:block/purple_bed_foot",
+      "y": 90
+    },
+    "color=purple,facing=east,occupied=true,part=foot": {
+      "model": "minecraft:block/purple_bed_foot",
+      "y": 90
+    },
+    "color=purple,facing=east,occupied=false,part=head": {
+      "model": "minecraft:block/purple_bed_head",
+      "y": 90
+    },
+    "color=purple,facing=east,occupied=true,part=head": {
+      "model": "minecraft:block/purple_bed_head",
+      "y": 90
+    },
+    "color=purple,facing=south,occupied=false,part=foot": {
+      "model": "minecraft:block/purple_bed_foot",
+      "y": 180
+    },
+    "color=purple,facing=south,occupied=true,part=foot": {
+      "model": "minecraft:block/purple_bed_foot",
+      "y": 180
+    },
+    "color=purple,facing=south,occupied=false,part=head": {
+      "model": "minecraft:block/purple_bed_head",
+      "y": 180
+    },
+    "color=purple,facing=south,occupied=true,part=head": {
+      "model": "minecraft:block/purple_bed_head",
+      "y": 180
+    },
+    "color=purple,facing=west,occupied=false,part=foot": {
+      "model": "minecraft:block/purple_bed_foot",
+      "y": 270
+    },
+    "color=purple,facing=west,occupied=true,part=foot": {
+      "model": "minecraft:block/purple_bed_foot",
+      "y": 270
+    },
+    "color=purple,facing=west,occupied=false,part=head": {
+      "model": "minecraft:block/purple_bed_head",
+      "y": 270
+    },
+    "color=purple,facing=west,occupied=true,part=head": {
+      "model": "minecraft:block/purple_bed_head",
+      "y": 270
+    },
+    "color=blue,facing=north,occupied=false,part=foot": {
+      "model": "minecraft:block/blue_bed_foot"
+    },
+    "color=blue,facing=north,occupied=true,part=foot": {
+      "model": "minecraft:block/blue_bed_foot"
+    },
+    "color=blue,facing=north,occupied=false,part=head": {
+      "model": "minecraft:block/blue_bed_head"
+    },
+    "color=blue,facing=north,occupied=true,part=head": {
+      "model": "minecraft:block/blue_bed_head"
+    },
+    "color=blue,facing=east,occupied=false,part=foot": {
+      "model": "minecraft:block/blue_bed_foot",
+      "y": 90
+    },
+    "color=blue,facing=east,occupied=true,part=foot": {
+      "model": "minecraft:block/blue_bed_foot",
+      "y": 90
+    },
+    "color=blue,facing=east,occupied=false,part=head": {
+      "model": "minecraft:block/blue_bed_head",
+      "y": 90
+    },
+    "color=blue,facing=east,occupied=true,part=head": {
+      "model": "minecraft:block/blue_bed_head",
+      "y": 90
+    },
+    "color=blue,facing=south,occupied=false,part=foot": {
+      "model": "minecraft:block/blue_bed_foot",
+      "y": 180
+    },
+    "color=blue,facing=south,occupied=true,part=foot": {
+      "model": "minecraft:block/blue_bed_foot",
+      "y": 180
+    },
+    "color=blue,facing=south,occupied=false,part=head": {
+      "model": "minecraft:block/blue_bed_head",
+      "y": 180
+    },
+    "color=blue,facing=south,occupied=true,part=head": {
+      "model": "minecraft:block/blue_bed_head",
+      "y": 180
+    },
+    "color=blue,facing=west,occupied=false,part=foot": {
+      "model": "minecraft:block/blue_bed_foot",
+      "y": 270
+    },
+    "color=blue,facing=west,occupied=true,part=foot": {
+      "model": "minecraft:block/blue_bed_foot",
+      "y": 270
+    },
+    "color=blue,facing=west,occupied=false,part=head": {
+      "model": "minecraft:block/blue_bed_head",
+      "y": 270
+    },
+    "color=blue,facing=west,occupied=true,part=head": {
+      "model": "minecraft:block/blue_bed_head",
+      "y": 270
+    },
+    "color=brown,facing=north,occupied=false,part=foot": {
+      "model": "minecraft:block/brown_bed_foot"
+    },
+    "color=brown,facing=north,occupied=true,part=foot": {
+      "model": "minecraft:block/brown_bed_foot"
+    },
+    "color=brown,facing=north,occupied=false,part=head": {
+      "model": "minecraft:block/brown_bed_head"
+    },
+    "color=brown,facing=north,occupied=true,part=head": {
+      "model": "minecraft:block/brown_bed_head"
+    },
+    "color=brown,facing=east,occupied=false,part=foot": {
+      "model": "minecraft:block/brown_bed_foot",
+      "y": 90
+    },
+    "color=brown,facing=east,occupied=true,part=foot": {
+      "model": "minecraft:block/brown_bed_foot",
+      "y": 90
+    },
+    "color=brown,facing=east,occupied=false,part=head": {
+      "model": "minecraft:block/brown_bed_head",
+      "y": 90
+    },
+    "color=brown,facing=east,occupied=true,part=head": {
+      "model": "minecraft:block/brown_bed_head",
+      "y": 90
+    },
+    "color=brown,facing=south,occupied=false,part=foot": {
+      "model": "minecraft:block/brown_bed_foot",
+      "y": 180
+    },
+    "color=brown,facing=south,occupied=true,part=foot": {
+      "model": "minecraft:block/brown_bed_foot",
+      "y": 180
+    },
+    "color=brown,facing=south,occupied=false,part=head": {
+      "model": "minecraft:block/brown_bed_head",
+      "y": 180
+    },
+    "color=brown,facing=south,occupied=true,part=head": {
+      "model": "minecraft:block/brown_bed_head",
+      "y": 180
+    },
+    "color=brown,facing=west,occupied=false,part=foot": {
+      "model": "minecraft:block/brown_bed_foot",
+      "y": 270
+    },
+    "color=brown,facing=west,occupied=true,part=foot": {
+      "model": "minecraft:block/brown_bed_foot",
+      "y": 270
+    },
+    "color=brown,facing=west,occupied=false,part=head": {
+      "model": "minecraft:block/brown_bed_head",
+      "y": 270
+    },
+    "color=brown,facing=west,occupied=true,part=head": {
+      "model": "minecraft:block/brown_bed_head",
+      "y": 270
+    },
+    "color=green,facing=north,occupied=false,part=foot": {
+      "model": "minecraft:block/green_bed_foot"
+    },
+    "color=green,facing=north,occupied=true,part=foot": {
+      "model": "minecraft:block/green_bed_foot"
+    },
+    "color=green,facing=north,occupied=false,part=head": {
+      "model": "minecraft:block/green_bed_head"
+    },
+    "color=green,facing=north,occupied=true,part=head": {
+      "model": "minecraft:block/green_bed_head"
+    },
+    "color=green,facing=east,occupied=false,part=foot": {
+      "model": "minecraft:block/green_bed_foot",
+      "y": 90
+    },
+    "color=green,facing=east,occupied=true,part=foot": {
+      "model": "minecraft:block/green_bed_foot",
+      "y": 90
+    },
+    "color=green,facing=east,occupied=false,part=head": {
+      "model": "minecraft:block/green_bed_head",
+      "y": 90
+    },
+    "color=green,facing=east,occupied=true,part=head": {
+      "model": "minecraft:block/green_bed_head",
+      "y": 90
+    },
+    "color=green,facing=south,occupied=false,part=foot": {
+      "model": "minecraft:block/green_bed_foot",
+      "y": 180
+    },
+    "color=green,facing=south,occupied=true,part=foot": {
+      "model": "minecraft:block/green_bed_foot",
+      "y": 180
+    },
+    "color=green,facing=south,occupied=false,part=head": {
+      "model": "minecraft:block/green_bed_head",
+      "y": 180
+    },
+    "color=green,facing=south,occupied=true,part=head": {
+      "model": "minecraft:block/green_bed_head",
+      "y": 180
+    },
+    "color=green,facing=west,occupied=false,part=foot": {
+      "model": "minecraft:block/green_bed_foot",
+      "y": 270
+    },
+    "color=green,facing=west,occupied=true,part=foot": {
+      "model": "minecraft:block/green_bed_foot",
+      "y": 270
+    },
+    "color=green,facing=west,occupied=false,part=head": {
+      "model": "minecraft:block/green_bed_head",
+      "y": 270
+    },
+    "color=green,facing=west,occupied=true,part=head": {
+      "model": "minecraft:block/green_bed_head",
+      "y": 270
+    },
+    "color=red,facing=north,occupied=false,part=foot": {
+      "model": "minecraft:block/red_bed_foot"
+    },
+    "color=red,facing=north,occupied=true,part=foot": {
+      "model": "minecraft:block/red_bed_foot"
+    },
+    "color=red,facing=north,occupied=false,part=head": {
+      "model": "minecraft:block/red_bed_head"
+    },
+    "color=red,facing=north,occupied=true,part=head": {
+      "model": "minecraft:block/red_bed_head"
+    },
+    "color=red,facing=east,occupied=false,part=foot": {
+      "model": "minecraft:block/red_bed_foot",
+      "y": 90
+    },
+    "color=red,facing=east,occupied=true,part=foot": {
+      "model": "minecraft:block/red_bed_foot",
+      "y": 90
+    },
+    "color=red,facing=east,occupied=false,part=head": {
+      "model": "minecraft:block/red_bed_head",
+      "y": 90
+    },
+    "color=red,facing=east,occupied=true,part=head": {
+      "model": "minecraft:block/red_bed_head",
+      "y": 90
+    },
+    "color=red,facing=south,occupied=false,part=foot": {
+      "model": "minecraft:block/red_bed_foot",
+      "y": 180
+    },
+    "color=red,facing=south,occupied=true,part=foot": {
+      "model": "minecraft:block/red_bed_foot",
+      "y": 180
+    },
+    "color=red,facing=south,occupied=false,part=head": {
+      "model": "minecraft:block/red_bed_head",
+      "y": 180
+    },
+    "color=red,facing=south,occupied=true,part=head": {
+      "model": "minecraft:block/red_bed_head",
+      "y": 180
+    },
+    "color=red,facing=west,occupied=false,part=foot": {
+      "model": "minecraft:block/red_bed_foot",
+      "y": 270
+    },
+    "color=red,facing=west,occupied=true,part=foot": {
+      "model": "minecraft:block/red_bed_foot",
+      "y": 270
+    },
+    "color=red,facing=west,occupied=false,part=head": {
+      "model": "minecraft:block/red_bed_head",
+      "y": 270
+    },
+    "color=red,facing=west,occupied=true,part=head": {
+      "model": "minecraft:block/red_bed_head",
+      "y": 270
+    },
+    "color=black,facing=north,occupied=false,part=foot": {
+      "model": "minecraft:block/black_bed_foot"
+    },
+    "color=black,facing=north,occupied=true,part=foot": {
+      "model": "minecraft:block/black_bed_foot"
+    },
+    "color=black,facing=north,occupied=false,part=head": {
+      "model": "minecraft:block/black_bed_head"
+    },
+    "color=black,facing=north,occupied=true,part=head": {
+      "model": "minecraft:block/black_bed_head"
+    },
+    "color=black,facing=east,occupied=false,part=foot": {
+      "model": "minecraft:block/black_bed_foot",
+      "y": 90
+    },
+    "color=black,facing=east,occupied=true,part=foot": {
+      "model": "minecraft:block/black_bed_foot",
+      "y": 90
+    },
+    "color=black,facing=east,occupied=false,part=head": {
+      "model": "minecraft:block/black_bed_head",
+      "y": 90
+    },
+    "color=black,facing=east,occupied=true,part=head": {
+      "model": "minecraft:block/black_bed_head",
+      "y": 90
+    },
+    "color=black,facing=south,occupied=false,part=foot": {
+      "model": "minecraft:block/black_bed_foot",
+      "y": 180
+    },
+    "color=black,facing=south,occupied=true,part=foot": {
+      "model": "minecraft:block/black_bed_foot",
+      "y": 180
+    },
+    "color=black,facing=south,occupied=false,part=head": {
+      "model": "minecraft:block/black_bed_head",
+      "y": 180
+    },
+    "color=black,facing=south,occupied=true,part=head": {
+      "model": "minecraft:block/black_bed_head",
+      "y": 180
+    },
+    "color=black,facing=west,occupied=false,part=foot": {
+      "model": "minecraft:block/black_bed_foot",
+      "y": 270
+    },
+    "color=black,facing=west,occupied=true,part=foot": {
+      "model": "minecraft:block/black_bed_foot",
+      "y": 270
+    },
+    "color=black,facing=west,occupied=false,part=head": {
+      "model": "minecraft:block/black_bed_head",
+      "y": 270
+    },
+    "color=black,facing=west,occupied=true,part=head": {
+      "model": "minecraft:block/black_bed_head",
+      "y": 270
+    }
+  }
+}

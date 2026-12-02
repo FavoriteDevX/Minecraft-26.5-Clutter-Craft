@@ -1,0 +1,33 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "cluttercraft:blocks/placed_beetroot_soup",
+  "pools": [
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:alternatives",
+          "children": [
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:beetroot_soup",
+              "conditions": [
+                {
+                  "condition": "minecraft:block_state_property",
+                  "block": "cluttercraft:placed_beetroot_soup",
+                  "properties": {
+                    "filled": "true"
+                  }
+                }
+              ]
+            },
+            {
+              "type": "minecraft:item",
+              "name": "minecraft:bowl"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
