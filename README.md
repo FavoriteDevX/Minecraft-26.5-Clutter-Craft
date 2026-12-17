@@ -107,6 +107,46 @@ It runs. This repository compiles, produces a playable `.jar`, and every promise
 </tr>
 </table>
 
+## New: Sift Water
+
+The water for the lakes of the future **Sift dimension**. Throw something into it and it is washed back into the raw materials it was crafted from: a Copper Chestplate comes back out as its Copper Ingots.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/gallery/27_sift_water_lake.jpg" alt="Items thrown into Sift Water"><br><b>1.</b> Copper armour, an iron block and a golden sword go into a Sift Water pool.</td>
+<td width="50%"><img src="docs/gallery/27b_sift_water_after.jpg" alt="Raw materials in Sift Water"><br><b>2.</b> Two seconds later, only raw materials are left in the water.</td>
+</tr>
+<tr>
+<td width="50%"><img src="docs/gallery/27c_sift_water_throw.jpg" alt="Throwing a copper chestplate into Sift Water"><br><b>3.</b> A player throws a Copper Chestplate in by hand...</td>
+<td width="50%"><img src="docs/gallery/27d_sift_water_ingots.jpg" alt="Eight copper ingots in the hotbar"><br><b>4.</b> ...and picks it back up as 8 Copper Ingots.</td>
+</tr>
+</table>
+
+### How it works
+
+An item that stays in Sift Water for **2 seconds** breaks down into the ingredients of its crafting table recipe.
+
+| Thrown in | Comes back out |
+|---|---|
+| Copper Chestplate | 8 Copper Ingots |
+| Full copper armour (helmet, chestplate, leggings, boots) | 24 Copper Ingots |
+| Iron Block | 9 Iron Ingots |
+| Golden Sword | 2 Gold Ingots + 1 Stick |
+| Copper Helmet worn down to half durability | 2 Copper Ingots (half of 5, rounded down) |
+
+- **Worn tools and armour** give back a share that matches their remaining durability, rounded down.
+- **Things crafted in batches** break down one full batch at a time: 16 Iron Bars give back 6 Iron Ingots, while a stack of 15 stays as bars.
+- **Raw materials are left alone:** ingots, gems, nuggets, dusts, raw ores, logs, planks, wool, sticks, string, leather and similar. The list is the item tag `cluttercraft:sift_raw_materials`, so a data pack can add to it.
+- **Only crafting table recipes count.** Smelted or smithed items (such as netherite gear) and mob drops are left alone.
+- **What comes out is never broken down again**, so nothing can loop.
+- **One limit:** when a recipe accepts any variant (such as any planks), the water gives back the first one. A Wooden Sword made of birch comes back as oak planks.
+
+### Getting Sift Water today
+
+Minecraft 26.3 has no Sift dimension yet. Until it does, craft a **Bucket of Sift Water** (shapeless): **Water Bucket + Flint + Quartz + Iron Nugget**. Pour it like water. It flows, makes new sources the same way water does, puts out fire and you can swim in it. When the Sift dimension arrives, its lakes only need to be made of `cluttercraft:sift_water`.
+
+**More gameplay:** 30 more screenshots, two or three for each feature, are in [`docs/gallery/`](docs/gallery/).
+
 ## Recipes
 
 In the grid, each line is a crafting table row and a space is an empty slot.
