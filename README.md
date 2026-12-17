@@ -127,20 +127,78 @@ In the grid, each line is a crafting table row and a space is an empty slot.
 | Chipped Anvil / Anvil | shapeless | Damaged / Chipped Anvil + 4 Iron Ingots |
 | Fused weapon | shapeless | any sword, axe, spear, trident or mace + one Copper, Iron, Gold, Netherite Ingot, Diamond, Emerald, Redstone, Lapis, Quartz or Amethyst |
 
-## How to play (3-step install)
+## Installation
 
-1. Install **[Fabric Loader](https://fabricmc.net/use/installer/) 0.20.1 or newer** for **Minecraft Java Edition 26.3**.
-2. Download **[Fabric API](https://modrinth.com/mod/fabric-api) 0.167.0+26.3** and **[`dist/clutter-craft-0.1.0.jar`](dist/clutter-craft-0.1.0.jar)** from this repository, and put both in Minecraft's `mods` folder (`%appdata%\.minecraft\mods` on Windows, `~/Library/Application Support/minecraft/mods` on macOS, `~/.minecraft/mods` on Linux).
-3. Open the launcher, pick the Fabric profile and play. Everything is also in the **Clutter Craft** creative tab.
+Clutter Craft is a **Fabric** mod for **Minecraft Java Edition**. It does not run on Bedrock Edition (consoles, phones, Windows "Bedrock"), and it does not run with Forge or NeoForge.
 
-**For development** (requires JDK 25):
+### What you need
+
+| Piece | Version | Where to get it |
+|---|---|---|
+| Minecraft Java Edition | **26.3** | the official Minecraft Launcher |
+| Fabric Loader | **0.20.1** or newer | [fabricmc.net/use/installer](https://fabricmc.net/use/installer/) |
+| Fabric API | **0.167.0+26.3** (or a newer build for 26.3) | [Modrinth](https://modrinth.com/mod/fabric-api) or [CurseForge](https://www.curseforge.com/minecraft/mc-mods/fabric-api) |
+| Clutter Craft | **0.1.0** | [`dist/clutter-craft-0.1.0.jar`](dist/clutter-craft-0.1.0.jar) in this repository |
+| Java | **25** | already bundled with the official launcher; only needed separately for a dedicated server |
+
+### Single player, step by step
+
+1. **Install Fabric Loader.** Download the Fabric installer, run it, choose the **Client** tab, pick Minecraft **26.3** and Loader **0.20.1** (or newer), and click **Install**. This adds a profile called `fabric-loader-26.3` to the launcher.
+2. **Download Fabric API.** On Modrinth or CurseForge, pick the file made for **26.3**. You get a `.jar` file; do not unzip it.
+3. **Download Clutter Craft.** Open [`dist/clutter-craft-0.1.0.jar`](dist/clutter-craft-0.1.0.jar) and press **Download raw file**. Do not unzip this one either.
+4. **Open the `mods` folder.** In the launcher, go to **Installations**, hover over `fabric-loader-26.3` and click the folder icon; it opens `.minecraft`. Open (or create) the `mods` folder inside it. You can also type the path directly:
+
+   | System | `mods` folder |
+   |---|---|
+   | Windows | `%appdata%\.minecraft\mods` (paste it in the File Explorer address bar) |
+   | macOS | `~/Library/Application Support/minecraft/mods` (Finder: **Go** › **Go to Folder…**) |
+   | Linux | `~/.minecraft/mods` |
+
+5. **Copy both `.jar` files** (Fabric API and Clutter Craft) into `mods`. The folder should now hold exactly these two files (plus any other Fabric mods for 26.3 you already use).
+6. **Play.** Select the `fabric-loader-26.3` profile in the launcher and press **Play**.
+7. **Check that it worked.** Create a world in Creative mode and open the inventory: there is a **Clutter Craft** tab with every new item and block. The recipes are listed in [Recipes](#recipes) above.
+
+### Multiplayer server
+
+1. Download the **Fabric server launcher** for 26.3 from [fabricmc.net/use/server](https://fabricmc.net/use/server/), put it in an empty folder and run it once with Java 25 (`java -Xmx2G -jar <downloaded file>.jar nogui`). Accept the EULA in `eula.txt` and run it again.
+2. Put **Fabric API** and **`clutter-craft-0.1.0.jar`** in the server's `mods` folder and restart the server.
+3. **Every player needs the same two files** in their own `mods` folder, installed as in *Single player*. The update adds blocks, items and entities, so a client without it cannot join.
+
+### Optional settings
+
+- **Easy Redstone** is off by default. Any player can switch it on for themselves with `/easyredstone on` (and off with `/easyredstone off`), with no cheats needed, or by using the **Redstone for Beginners** book.
+- **Language:** everything is translated into English and Brazilian Portuguese; it follows the game's language setting.
+
+### Troubleshooting
+
+| What you see | What to do |
+|---|---|
+| "Incompatible mods found", mentions **fabric-api** | Fabric API is missing from `mods`, or it is a build for another Minecraft version. Download the one for 26.3. |
+| "Incompatible mods found", mentions **minecraft ~26.3** | The profile is not 26.3. Reinstall Fabric Loader for 26.3 and play that profile. |
+| The game starts but there is no Clutter Craft tab | You started the plain `Latest release` profile instead of `fabric-loader-26.3`, or the jar was saved as a `.zip` or unzipped. |
+| A Java version error | Use the launcher's bundled Java (do not set a custom one in the profile). A server needs Java 25. |
+| Two versions of Clutter Craft in `mods` | Keep only one jar. |
+| Anything else | Open an [issue](https://github.com/FavoriteDevX/Minecraft-26.5-Clutter-Craft/issues) and attach `.minecraft/logs/latest.log`. |
+
+### Updating or removing
+
+- **To update**, replace the old `clutter-craft-*.jar` in `mods` with the new one.
+- **To remove**, delete the jar. **Back up your worlds first:** blocks and items from this update disappear from any world that used them once the mod is gone.
+
+### Building from source (developers)
+
+Requires **JDK 25** and Git.
 
 ```bash
+git clone https://github.com/FavoriteDevX/Minecraft-26.5-Clutter-Craft.git
+cd Minecraft-26.5-Clutter-Craft
 ./gradlew runClient           # opens the game with the update
-./gradlew build               # builds build/libs/clutter-craft-0.1.0.jar
+./gradlew build               # builds build/libs/clutter-craft-0.1.0.jar and runs the server GameTests
 ./gradlew runGameTest         # tests inside a real Minecraft server
 ./gradlew runClientGameTest   # opens the real client, plays every scene and saves the screenshots above
 ```
+
+On Windows, use `gradlew.bat` instead of `./gradlew`. The built jar goes into `mods` exactly like the one in `dist/`.
 
 ### Proven in game, not just on paper
 
